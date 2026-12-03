@@ -11,3 +11,7 @@ playwright-report
 test-results
 .mcp.json
 skills-lock.json
+.impeccable
+.github/skills
+.github/agents
+.codex

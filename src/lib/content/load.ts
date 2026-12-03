@@ -273,6 +273,24 @@ function toPost(r: Raw): BlogPost {
   };
 }
 
+/**
+ * Validates one post's source with the same rules as the loader (the admin
+ * uses this before it commits a file). Throws ContentError when invalid.
+ */
+export function parsePostSource(slug: string, source: string): BlogPost {
+  const file = `${slug}.mdx`;
+  if (!SLUG.test(slug))
+    throw new ContentError(
+      file,
+      "filename",
+      "must be lowercase letters, digits and hyphens",
+    );
+  if (RESERVED_SLUGS.includes(slug))
+    throw new ContentError(file, "filename", "is reserved");
+  const { data, content } = matter(source);
+  return toPost({ file, slug, data, body: content });
+}
+
 export async function getWork(
   dir = "content/work",
   mediaRoot = MEDIA_ROOT,
