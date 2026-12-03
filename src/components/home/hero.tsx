@@ -25,7 +25,10 @@ export function Hero() {
         <span className="whitespace-nowrap">AI / Software Engineer</span>
       </p>
 
-      <h1 id="hero-title" className="mt-5 text-hero font-bold tracking-tight">
+      <h1
+        id="hero-title"
+        className="mt-5 text-hero-xl font-bold tracking-tight text-balance"
+      >
         I&apos;m Kyle Whynott, an AI engineer.
       </h1>
 
@@ -56,12 +59,12 @@ export function Hero() {
         </Link>
       </div>
 
-      <p className="micro-label mx-auto mt-8 max-w-5xl text-balance text-muted-foreground">
+      <p className="mx-auto mt-8 max-w-5xl text-sm text-balance text-foreground sm:text-base">
         {HERO_PROOF.map((item, i) => (
           <span key={item}>
             {i > 0 && " "}
             {/* The separator ends a line rather than starting one. */}
-            <span data-proof-item className="sm:whitespace-nowrap">
+            <span data-proof-item className="whitespace-nowrap">
               {item}
               {i < HERO_PROOF.length - 1 && " ·"}
             </span>
