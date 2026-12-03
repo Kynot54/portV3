@@ -1,4 +1,5 @@
 import "./three-eras.css";
+import { BandMotion } from "./band-motion";
 
 /*
  * "Three eras": one hairline runs analog (sine) → digital (square) → AI
@@ -49,95 +50,100 @@ export function ThreeEras() {
   const a0 = ANALOG.from - LOOP;
   const d0 = DIGITAL.from - LOOP;
   return (
-    <div className="three-eras" aria-hidden="true">
-      <svg
-        viewBox="0 0 1200 200"
-        preserveAspectRatio="xMidYMid meet"
-        focusable="false"
-      >
-        <defs>
-          <clipPath id="te-clip-analog">
-            <rect
-              x={ANALOG.from}
-              y="0"
-              width={ANALOG.to - ANALOG.from}
-              height="200"
-            />
-          </clipPath>
-          <clipPath id="te-clip-digital">
-            <rect
-              x={DIGITAL.from}
-              y="0"
-              width={DIGITAL.to - DIGITAL.from}
-              height="200"
-            />
-          </clipPath>
-        </defs>
-
-        <g clipPath="url(#te-clip-analog)">
-          <g className="te-analog">
-            <path className="te-line te-wave" d={sinePath(a0, ANALOG.to)} />
-            {crests(a0, ANALOG.to).map((x) => (
-              <circle
-                key={x}
-                className="te-point"
-                cx={x}
-                cy={CY - AMP}
-                r="3.2"
+    <BandMotion>
+      <div className="three-eras" aria-hidden="true">
+        <svg
+          viewBox="0 0 1200 200"
+          preserveAspectRatio="xMidYMid meet"
+          focusable="false"
+        >
+          <defs>
+            <clipPath id="te-clip-analog">
+              <rect
+                x={ANALOG.from}
+                y="0"
+                width={ANALOG.to - ANALOG.from}
+                height="200"
               />
-            ))}
-          </g>
-        </g>
-
-        <g clipPath="url(#te-clip-digital)">
-          <g className="te-digital">
-            <path className="te-line te-wave" d={squarePath(d0, DIGITAL.to)} />
-          </g>
-        </g>
-
-        <g className="te-net">
-          <path className="te-line" d={`M${DIGITAL.to} ${CY} H${HUB.x}`} />
-          {MIDS.map((m, i) => (
-            <g key={m.y} className={`te-mid te-mid-${i}`}>
-              <path
-                className="te-line"
-                d={`M${HUB.x} ${HUB.y} L${m.x} ${m.y}`}
+            </clipPath>
+            <clipPath id="te-clip-digital">
+              <rect
+                x={DIGITAL.from}
+                y="0"
+                width={DIGITAL.to - DIGITAL.from}
+                height="200"
               />
-              {OUTS.map((o) => (
-                <path
-                  key={o.y}
-                  className="te-line"
-                  d={`M${m.x} ${m.y} L${o.x} ${o.y}`}
+            </clipPath>
+          </defs>
+
+          <g clipPath="url(#te-clip-analog)">
+            <g className="te-analog">
+              <path className="te-line te-wave" d={sinePath(a0, ANALOG.to)} />
+              {crests(a0, ANALOG.to).map((x) => (
+                <circle
+                  key={x}
+                  className="te-point"
+                  cx={x}
+                  cy={CY - AMP}
+                  r="3.2"
                 />
               ))}
-              <circle className="te-node" cx={m.x} cy={m.y} r="5" />
             </g>
-          ))}
-          <circle
-            className="te-node te-node-strong"
-            cx={HUB.x}
-            cy={HUB.y}
-            r="9"
-          />
-          {OUTS.map((o) => (
+          </g>
+
+          <g clipPath="url(#te-clip-digital)">
+            <g className="te-digital">
+              <path
+                className="te-line te-wave"
+                d={squarePath(d0, DIGITAL.to)}
+              />
+            </g>
+          </g>
+
+          <g className="te-net">
+            <path className="te-line" d={`M${DIGITAL.to} ${CY} H${HUB.x}`} />
+            {MIDS.map((m, i) => (
+              <g key={m.y} className={`te-mid te-mid-${i}`}>
+                <path
+                  className="te-line"
+                  d={`M${HUB.x} ${HUB.y} L${m.x} ${m.y}`}
+                />
+                {OUTS.map((o) => (
+                  <path
+                    key={o.y}
+                    className="te-line"
+                    d={`M${m.x} ${m.y} L${o.x} ${o.y}`}
+                  />
+                ))}
+                <circle className="te-node" cx={m.x} cy={m.y} r="5" />
+              </g>
+            ))}
             <circle
-              key={o.y}
               className="te-node te-node-strong"
-              cx={o.x}
-              cy={o.y}
-              r="6"
+              cx={HUB.x}
+              cy={HUB.y}
+              r="9"
             />
-          ))}
-          {/* Points travel hub → node 1 and node 2 → output 2 (straight edges: transform only). */}
-          <circle className="te-point te-p1" cx={HUB.x} cy={HUB.y} r="3.2" />
-          <circle
-            className="te-point te-p2"
-            cx={MIDS[2].x}
-            cy={MIDS[2].y}
-            r="3.2"
-          />
-        </g>
-      </svg>
-    </div>
+            {OUTS.map((o) => (
+              <circle
+                key={o.y}
+                className="te-node te-node-strong"
+                cx={o.x}
+                cy={o.y}
+                r="6"
+              />
+            ))}
+            {/* Points travel hub → node 1 and node 2 → output 2 (straight edges: transform only). */}
+            <circle className="te-point te-p1" cx={HUB.x} cy={HUB.y} r="3.2" />
+            <circle
+              className="te-point te-p2"
+              cx={MIDS[2].x}
+              cy={MIDS[2].y}
+              r="3.2"
+            />
+          </g>
+        </svg>
+      </div>
+    </BandMotion>
   );
 }

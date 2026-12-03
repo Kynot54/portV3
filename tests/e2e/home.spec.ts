@@ -166,6 +166,26 @@ test.describe("hero text wrapping", () => {
   }
 });
 
+test.describe("band motion control", () => {
+  test("Pause stops every animation in the band; Play resumes it", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const states = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll(".three-eras *")]
+          .map((el) => getComputedStyle(el))
+          .filter((cs) => cs.animationName !== "none")
+          .map((cs) => cs.animationPlayState),
+      );
+    expect((await states()).length).toBeGreaterThan(0);
+    await page.getByRole("button", { name: "Pause animation" }).click();
+    expect((await states()).every((s) => s === "paused")).toBe(true);
+    await page.getByRole("button", { name: "Play animation" }).click();
+    expect((await states()).every((s) => s === "running")).toBe(true);
+  });
+});
+
 test.describe("proof above the fold", () => {
   for (const [width, height] of [
     [1440, 900],

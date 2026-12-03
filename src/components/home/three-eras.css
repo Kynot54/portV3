@@ -94,6 +94,12 @@
   fill: var(--foreground);
 }
 
+/* The Pause control, or the band being off screen, freezes every loop. */
+[data-motion][data-paused] .three-eras *,
+[data-motion][data-offscreen] .three-eras * {
+  animation-play-state: paused !important;
+}
+
 /* Waves flow left → right toward the network; one loop = 240 user units. */
 .te-analog,
 .te-digital {
