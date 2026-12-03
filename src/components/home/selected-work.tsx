@@ -6,7 +6,7 @@ export function SelectedWork({ entries }: { entries: WorkEntry[] }) {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="mx-auto w-full max-w-5xl px-gutter py-section"
+      className="mx-auto w-full max-w-5xl px-gutter pt-6 pb-section"
     >
       <h2 id="work-title" className="text-h2 font-bold tracking-tight">
         Selected Work

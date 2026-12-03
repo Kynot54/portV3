@@ -87,8 +87,10 @@ test.describe("three eras visual", () => {
     await page.waitForLoadState("load");
     const late = (await page.locator(".three-eras").boundingBox())!.height;
     expect(late).toBe(early);
-    expect(late).toBeGreaterThanOrEqual(160);
-    expect(late).toBeLessThanOrEqual(220);
+    // Sized to its 6:1 art, so no empty box around a small drawing (F8).
+    const w = (await page.locator(".three-eras").boundingBox())!.width;
+    expect(Math.abs(late - w / 6)).toBeLessThanOrEqual(2);
+    expect(late).toBeLessThanOrEqual(150);
   });
 
   test("neither points nor lines use the accent", async ({ page }) => {
@@ -160,6 +162,24 @@ test.describe("hero text wrapping", () => {
         ),
       );
       for (const n of lines) expect(n).toBe(1);
+    });
+  }
+});
+
+test.describe("proof above the fold", () => {
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    test(`the first project's title is on the first screen at ${width}x${height}`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== "desktop", "viewport set explicitly");
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const title = page.locator("#work h3").first();
+      const box = (await title.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(height);
     });
   }
 });

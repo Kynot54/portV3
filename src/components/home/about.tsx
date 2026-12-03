@@ -5,7 +5,7 @@ export function About() {
   return (
     <section
       aria-labelledby="about-title"
-      className="mx-auto w-full max-w-5xl px-gutter py-section"
+      className="mx-auto w-full max-w-5xl px-gutter pb-section"
     >
       <h2 id="about-title" className="text-h2 font-bold tracking-tight">
         About

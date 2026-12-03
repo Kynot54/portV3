@@ -5,8 +5,12 @@
   --te-line: #c8c8c8;
   --te-strong: #8f8f8f;
   position: relative;
-  height: clamp(160px, 18vw, 220px);
-  margin-top: 2.5rem;
+  /* Sized to the 1200x200 art, so phones don't get an empty box (F8).
+     Capped so a project still shows on the first screen (F3). */
+  aspect-ratio: 6 / 1;
+  width: 100%;
+  max-width: 56rem;
+  margin: 2rem auto 0;
   overflow: hidden;
   /* soft left/right edges */
   mask-image: linear-gradient(
