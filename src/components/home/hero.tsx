@@ -39,7 +39,7 @@ export function Hero() {
         <Link
           href="/contact"
           className={cn(
-            buttonVariants({ variant: "default" }),
+            buttonVariants({ variant: "solid" }),
             "h-11 px-5 text-sm",
           )}
         >

@@ -91,7 +91,7 @@ test.describe("three eras visual", () => {
     expect(late).toBeLessThanOrEqual(220);
   });
 
-  test("points use the accent; lines don't", async ({ page }) => {
+  test("neither points nor lines use the accent", async ({ page }) => {
     await page.goto("/");
     const r = await page.evaluate(() => {
       const probe = document.createElement("span");
@@ -108,7 +108,7 @@ test.describe("three eras visual", () => {
       return { accent, pts, lines };
     });
     expect(r.pts.length).toBeGreaterThan(0);
-    expect(r.pts.every((f) => f === r.accent)).toBe(true);
+    expect(r.pts.some((f) => f === r.accent)).toBe(false);
     expect(r.lines.length).toBeGreaterThan(0);
     expect(r.lines.some((s) => s === r.accent)).toBe(false);
   });

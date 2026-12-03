@@ -83,12 +83,11 @@
   stroke: var(--te-strong);
 }
 
+/* Text colour, not the accent: on Home only the nav Contact pill and the
+   "Open to work" dot are green (DESIGN.md, The One Signal Rule). The points
+   stay brighter than the grey waves so they still read as travelling. */
 .te-point {
-  fill: var(--primary);
-}
-
-.dark .te-point {
-  filter: drop-shadow(0 0 5px rgb(57 255 20 / 0.85));
+  fill: var(--foreground);
 }
 
 /* Waves flow left → right toward the network; one loop = 240 user units. */

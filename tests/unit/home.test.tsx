@@ -28,11 +28,12 @@ test("hero: label, h1, lead, proof line verbatim", () => {
   expect(screen.getByText(byFullText(PROOF))).toBeInTheDocument();
 });
 
-test("hero CTAs: accent Get in touch → /contact, quiet See my work → #work", () => {
+test("hero CTAs: neutral solid Get in touch → /contact, outline See my work → #work; no accent", () => {
   render(<Hero />);
   const primary = screen.getByRole("link", { name: "Get in touch →" });
   expect(primary).toHaveAttribute("href", "/contact");
-  expect(primary.className).toContain("bg-primary");
+  expect(primary.className).toContain("bg-foreground");
+  expect(primary.className).not.toMatch(/bg-primary|accent-glow/);
   const secondary = screen.getByRole("link", { name: "See my work" });
   expect(secondary).toHaveAttribute("href", "#work");
   expect(secondary.className).not.toMatch(/bg-primary|text-keyword/);
@@ -116,7 +117,7 @@ test("SelectedWork renders one linked card per entry with label, title, summary"
   expect(document.getElementById("work")).not.toBeNull();
 });
 
-test("About and Contact copy verbatim; Contact CTA is accent → /contact", () => {
+test("About and Contact copy verbatim; Contact CTA is neutral solid → /contact", () => {
   render(
     <>
       <About />
@@ -133,7 +134,8 @@ test("About and Contact copy verbatim; Contact CTA is accent → /contact", () =
   expect(screen.getByText(byFullText(CONTACT))).toBeInTheDocument();
   const cta = screen.getByRole("link", { name: "Get in touch →" });
   expect(cta).toHaveAttribute("href", "/contact");
-  expect(cta.className).toContain("bg-primary");
+  expect(cta.className).toContain("bg-foreground");
+  expect(cta.className).not.toMatch(/bg-primary|accent-glow/);
 });
 
 test("no generational label anywhere on Home", () => {

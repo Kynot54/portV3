@@ -12,3 +12,10 @@ test("outline (secondary) button is quiet grey, never the accent", () => {
   const cls = buttonVariants({ variant: "outline" });
   expect(cls).not.toMatch(/bg-primary|text-primary|text-keyword/);
 });
+
+test("solid (neutral primary) button is foreground on background, never the accent", () => {
+  const cls = buttonVariants({ variant: "solid" });
+  expect(cls).toContain("bg-foreground");
+  expect(cls).toContain("text-background");
+  expect(cls).not.toMatch(/bg-primary|text-primary|accent-glow/);
+});
