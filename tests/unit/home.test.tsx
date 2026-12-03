@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { Hero } from "@/components/home/hero";
 import { SelectedWork } from "@/components/home/selected-work";
 import { About } from "@/components/home/about";
@@ -108,7 +108,7 @@ test("SelectedWork renders one linked card per entry with label, title, summary"
   expect(
     screen.getByRole("heading", { level: 2, name: "Selected Work" }),
   ).toBeInTheDocument();
-  const cards = screen.getAllByRole("link");
+  const cards = within(screen.getByRole("list")).getAllByRole("link");
   expect(cards).toHaveLength(3);
   cards.forEach((c, i) => expect(c).toHaveAttribute("href", `/work/e${i + 1}`));
   expect(cards[0]).toHaveTextContent("AI · 2025–26");

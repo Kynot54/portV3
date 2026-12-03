@@ -124,7 +124,7 @@
   --text-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
   --text-h2--line-height: 1.2;
   /* Home's h1 only: the one strong centred hero. */
-  --text-hero-xl: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
+  --text-hero-xl: clamp(1.875rem, 0.9rem + 4.2vw, 3.75rem);
   --text-hero-xl--line-height: 1.05;
   --text-hero: clamp(1.875rem, 1.2rem + 3vw, 2.75rem);
   --text-hero--line-height: 1.1;

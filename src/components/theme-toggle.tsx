@@ -46,6 +46,7 @@ export function ThemeToggle({
         className,
       )}
       aria-label={mounted ? themeLabel(current) : "Theme"}
+      title={mounted && !showLabel ? themeLabel(current) : undefined}
       onClick={() => setTheme(nextTheme(current))}
       data-nav={navKey}
     >

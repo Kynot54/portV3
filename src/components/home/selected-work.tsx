@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WorkCard } from "@/components/work/work-card";
 import type { WorkEntry } from "@/lib/content/types";
 
@@ -18,6 +19,11 @@ export function SelectedWork({ entries }: { entries: WorkEntry[] }) {
           </li>
         ))}
       </ul>
+      <p className="mt-6">
+        <Link href="/work" className="link text-sm">
+          See all projects →
+        </Link>
+      </p>
     </section>
   );
 }

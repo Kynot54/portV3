@@ -47,3 +47,10 @@ test("choosing System again follows the OS", async () => {
   act(() => setPrefersDark(true));
   expect(document.documentElement).toHaveClass("dark");
 });
+
+test("the icon-only toggle shows its state and next step as a tooltip (critique F18)", async () => {
+  setPrefersDark(true);
+  renderToggle();
+  const button = await screen.findByRole("button", { name: /^Theme: System/ });
+  expect(button).toHaveAttribute("title", "Theme: System. Switch to light");
+});

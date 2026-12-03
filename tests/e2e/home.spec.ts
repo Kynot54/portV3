@@ -240,7 +240,7 @@ test.describe("home sections", () => {
     page,
   }) => {
     await page.goto("/");
-    const cards = page.locator("#work a");
+    const cards = page.locator("#work li a");
     await expect(cards).toHaveCount(3);
     const slugs = ["working-entrepreneurs", "control-bh", "ulti-health"];
     for (const [i, c] of (await cards.all()).entries())

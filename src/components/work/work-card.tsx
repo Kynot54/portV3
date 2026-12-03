@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { CardMedia } from "@/components/work/card-media";
 import type { WorkEntry } from "@/lib/content/types";
 
@@ -33,15 +34,22 @@ export function WorkCard({
   return (
     <Link
       href={`/work/${entry.slug}`}
-      className="flex h-full flex-col gap-3 rounded-xl border p-5 transition-colors hover:border-foreground/30"
+      className="group flex h-full flex-col gap-3 rounded-xl border p-5 transition-colors hover:border-foreground/50 focus-visible:border-foreground/50"
     >
       {entry.media && (
         <CardMedia media={entry.media} sizes={SIZES[headingLevel]} />
       )}
       <span className="micro-label text-muted-foreground">{entry.label}</span>
-      <Title className="text-h3 font-semibold tracking-tight">
-        {entry.title}
-      </Title>
+      <span className="flex items-start justify-between gap-3">
+        <Title className="text-h3 font-semibold tracking-tight">
+          {entry.title}
+        </Title>
+        <ArrowRight
+          data-card-arrow
+          aria-hidden="true"
+          className="mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-hover:text-foreground group-focus-visible:text-foreground motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+        />
+      </span>
       <span className="text-sm text-pretty">
         <span className="text-muted-foreground">{lead}</span>
         {result && (
