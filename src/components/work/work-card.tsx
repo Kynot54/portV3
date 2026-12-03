@@ -39,7 +39,16 @@ export function WorkCard({
       {entry.media && (
         <CardMedia media={entry.media} sizes={SIZES[headingLevel]} />
       )}
-      <span className="micro-label text-muted-foreground">{entry.label}</span>
+      {entry.label && (
+        <span className="micro-label text-muted-foreground">
+          {entry.label.split(" · ").map((part, i) => (
+            <span key={part}>
+              {i > 0 && " · "}
+              <span className="whitespace-nowrap">{part}</span>
+            </span>
+          ))}
+        </span>
+      )}
       <span className="flex items-start justify-between gap-3">
         <Title className="text-h3 font-semibold tracking-tight">
           {entry.title}
@@ -50,7 +59,7 @@ export function WorkCard({
           className="mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-hover:text-foreground group-focus-visible:text-foreground motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
         />
       </span>
-      <span className="text-sm text-pretty">
+      <span className="text-body-sm text-pretty">
         <span className="text-muted-foreground">{lead}</span>
         {result && (
           <>

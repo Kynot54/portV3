@@ -2,12 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun, SunMoon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { nextTheme, themeLabel, themeName, toThemeChoice } from "@/lib/theme";
 
-const ICONS = { system: Monitor, light: Sun, dark: Moon } as const;
+const ICONS = { system: SunMoon, light: Sun, dark: Moon } as const;
 
 // True only after hydration, so the server and first client render match.
 const subscribe = () => () => {};

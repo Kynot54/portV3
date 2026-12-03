@@ -15,7 +15,8 @@ const bandAnimations = (page: Page) =>
   });
 
 test.describe("three eras visual", () => {
-  test("visual animates by default", async ({ page }) => {
+  test("visual animates by default", async ({ page }, info) => {
+    test.skip(info.project.name === "mobile", "the band is hidden on phones");
     await page.goto("/");
     expect(await bandAnimations(page)).toBeGreaterThan(0);
   });
@@ -43,13 +44,26 @@ test.describe("three eras visual", () => {
     await ctx.close();
   });
 
-  test("band sits below the proof line at 320, 375 and 1440 and at 200% zoom", async ({
+  test("band is hidden below 640px, where it reads as noise", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "viewport set explicitly");
+    await page.setViewportSize({ width: 639, height: 800 });
+    await page.goto("/");
+    await expect(page.locator(".three-eras")).toBeHidden();
+    await expect(
+      page.getByRole("button", { name: "Pause animation" }),
+    ).toBeHidden();
+    await page.setViewportSize({ width: 640, height: 800 });
+    await expect(page.locator(".three-eras")).toBeVisible();
+  });
+
+  test("band sits below the proof line at 640 and 1440 and at 200% zoom", async ({
     page,
   }, info) => {
     test.skip(info.project.name !== "desktop", "viewport sweep runs once");
     for (const [w, h, zoom] of [
-      [320, 640, 1],
-      [375, 667, 1],
+      [640, 800, 1],
       [1440, 900, 1],
       [1280, 800, 2],
     ] as const) {
@@ -169,7 +183,8 @@ test.describe("hero text wrapping", () => {
 test.describe("band motion control", () => {
   test("Pause stops every animation in the band; Play resumes it", async ({
     page,
-  }) => {
+  }, info) => {
+    test.skip(info.project.name === "mobile", "the band is hidden on phones");
     await page.goto("/");
     const states = () =>
       page.evaluate(() =>

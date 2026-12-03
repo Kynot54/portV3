@@ -119,6 +119,9 @@
   --text-micro--line-height: 1rem;
   --text-body-fluid: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-body-fluid--line-height: 1.6;
+  /* Card summaries and the hero proof line. */
+  --text-body-sm: clamp(0.875rem, 0.84rem + 0.18vw, 1rem);
+  --text-body-sm--line-height: 1.55;
   --text-h3: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
   --text-h3--line-height: 1.3;
   --text-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);

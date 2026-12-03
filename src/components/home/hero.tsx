@@ -9,6 +9,11 @@ export const HERO_PROOF = [
   "M.S. Software Engineering",
 ];
 
+/** Proof items that link to the project behind the claim. */
+const PROOF_LINKS: Record<string, string> = {
+  "AI pipelines for 50+ clients": "/work/working-entrepreneurs",
+};
+
 export function Hero() {
   return (
     <section
@@ -59,13 +64,19 @@ export function Hero() {
         </Link>
       </div>
 
-      <p className="mx-auto mt-8 max-w-5xl text-sm text-balance text-foreground sm:text-base">
+      <p className="mx-auto mt-8 max-w-5xl text-body-sm text-balance text-foreground">
         {HERO_PROOF.map((item, i) => (
           <span key={item}>
             {i > 0 && " "}
             {/* The separator ends a line rather than starting one. */}
             <span data-proof-item className="whitespace-nowrap">
-              {item}
+              {PROOF_LINKS[item] ? (
+                <Link href={PROOF_LINKS[item]} className="link">
+                  {item}
+                </Link>
+              ) : (
+                item
+              )}
               {i < HERO_PROOF.length - 1 && " ·"}
             </span>
           </span>

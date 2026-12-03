@@ -12,7 +12,7 @@ export function SelectedWork({ entries }: { entries: WorkEntry[] }) {
       <h2 id="work-title" className="text-h2 font-bold tracking-tight">
         Selected Work
       </h2>
-      <ul role="list" className="mt-8 grid gap-4 md:grid-cols-3">
+      <ul role="list" className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {entries.map((e) => (
           <li key={e.slug}>
             <WorkCard entry={e} headingLevel={3} />

@@ -7,7 +7,7 @@ export function ContactCta() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="mx-auto w-full max-w-5xl px-gutter py-section"
+      className="mx-auto w-full max-w-5xl px-gutter pb-section"
     >
       <div className="flex flex-col items-start gap-6 rounded-2xl border p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
