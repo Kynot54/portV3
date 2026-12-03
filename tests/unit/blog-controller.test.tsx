@@ -27,7 +27,7 @@ async function mount(hash: string) {
     <>
       {/* A hidden page Next keeps under <Activity> can reuse the same id. */}
       <section id="tools" hidden>
-        <h2 id="tools-title">Built with</h2>
+        <h2 id="tools-title">Built With</h2>
       </section>
       <ul className="blog-list">{entry}</ul>
       <BlogController slugs={["tools"]} />

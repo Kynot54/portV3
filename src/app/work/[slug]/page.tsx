@@ -72,7 +72,7 @@ export default async function WorkDetailPage({
   const body = await renderMdx(entry.body);
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-gutter py-section">
+    <article className="mx-auto w-full max-w-read px-gutter py-section">
       <Link
         href="/work"
         className="link inline-flex min-h-11 items-center text-sm"
@@ -126,7 +126,7 @@ export default async function WorkDetailPage({
       <Section id="learned" title="What I Learned">
         <p className="text-body-fluid text-muted-foreground">{entry.learned}</p>
       </Section>
-      <Section id="tools" title="Built with">
+      <Section id="tools" title="Built With">
         <ul
           role="list"
           aria-labelledby="tools"

@@ -134,6 +134,8 @@
 
   /* Fluid spacing: px-gutter, py-section, etc. Everything else uses the 4px scale. */
   --spacing-gutter: clamp(1rem, 4vw, 2rem);
+  /* Reading pages: about 70 characters a line, plus the gutters. */
+  --container-read: calc(42rem + 2 * var(--spacing-gutter));
   --spacing-section: clamp(3rem, 8vw, 6rem);
 }
 
