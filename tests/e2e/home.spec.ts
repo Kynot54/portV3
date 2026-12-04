@@ -314,3 +314,26 @@ test("a whole project card is clickable, and its link is named by the title", as
   await card.click({ position: { x: 16, y: box.height - 16 } });
   await expect(page).toHaveURL(/\/work\/working-entrepreneurs$/);
 });
+
+test("headshot scales with the screen, stays square, and never upscales past its source", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "desktop", "viewport set explicitly");
+  const widths: number[] = [];
+  for (const width of [320, 640, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const img = page.getByRole("img", { name: "Kyle Whynott" });
+    await img.scrollIntoViewIfNeeded();
+    const box = (await img.boundingBox())!;
+    expect(box.width).toBeCloseTo(box.height, 0);
+    widths.push(box.width);
+  }
+  // Grows from phone to desktop: 128px floor, 200px cap.
+  expect(widths[0]).toBe(128);
+  expect(widths[2]).toBeGreaterThan(widths[1]);
+  expect(widths[3]).toBeGreaterThan(widths[2]);
+  expect(widths[4]).toBe(200);
+  // The 403px source stays sharp at 2x up to ~200px; the cap holds that line.
+  expect(Math.max(...widths) * 2).toBeLessThanOrEqual(403);
+});

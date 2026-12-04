@@ -17,14 +17,15 @@ export function About() {
         About
       </h2>
       <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-        {/* Background removed; the muted tile backs it in both themes. */}
+        {/* Background removed; the muted tile backs it in both themes. Fluid
+            128-200px; the cap keeps the 403px source sharp at 2x. */}
         <Image
           src="/images/headshot.png"
           width={403}
           height={403}
           alt="Kyle Whynott"
-          sizes="(min-width: 640px) 160px, 128px"
-          className="size-32 shrink-0 rounded-2xl border bg-muted sm:size-40"
+          sizes="(min-width: 1360px) 200px, (min-width: 640px) calc(4rem + 10vw), 128px"
+          className="size-[clamp(8rem,4rem+10vw,12.5rem)] shrink-0 rounded-2xl border bg-muted"
         />
         <p className="max-w-2xl text-body-fluid text-muted-foreground">
           {ABOUT_TEXT.slice(0, PROOF_START)}
