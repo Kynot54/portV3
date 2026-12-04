@@ -12,7 +12,7 @@ const byFullText = (text: string) => (_: string, el: Element | null) =>
 export const LEAD =
   "I build systems that put AI to work on real problems, then ship and maintain them. Most recently: document pipelines for 50+ clients.";
 export const PROOF =
-  "Taught ML at Cal State Fullerton · AI pipelines for 50+ clients · M.S. Software Engineering";
+  "Taught ML to 40+ students · Cal State Fullerton · M.S. Software Engineering";
 
 test("hero: label, h1, lead, proof line verbatim", () => {
   render(<Hero />);

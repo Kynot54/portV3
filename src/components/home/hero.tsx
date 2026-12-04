@@ -3,16 +3,15 @@ import { ThreeEras } from "@/components/home/three-eras";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+// The 50+ clients fact lives in the subhead, so the proof line doesn't repeat it.
 export const HERO_PROOF = [
-  "Taught ML at Cal State Fullerton",
-  "AI pipelines for 50+ clients",
+  "Taught ML to 40+ students",
+  "Cal State Fullerton",
   "M.S. Software Engineering",
 ];
 
-/** Proof items that link to the project behind the claim. */
-const PROOF_LINKS: Record<string, string> = {
-  "AI pipelines for 50+ clients": "/work/working-entrepreneurs",
-};
+/** Proof items that link to the project behind the claim (none today). */
+const PROOF_LINKS: Record<string, string> = {};
 
 export function Hero() {
   return (

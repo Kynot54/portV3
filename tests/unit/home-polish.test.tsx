@@ -66,9 +66,14 @@ test("card summaries and the proof line use the fluid small size (F11)", () => {
   expect(proof.className).toMatch(/text-body-sm/);
 });
 
-test("the 50+ clients claim links to its project (F17)", () => {
+test("the proof line leads with teaching, without repeating the subhead's 50+ clients", () => {
   render(<Hero />);
-  const a = screen.getByRole("link", { name: "AI pipelines for 50+ clients" });
-  expect(a).toHaveAttribute("href", "/work/working-entrepreneurs");
-  expect(a.className).toMatch(/\blink\b/);
+  expect(
+    screen.getByText("Taught ML to 40+ students", {
+      exact: false,
+    }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: "AI pipelines for 50+ clients" }),
+  ).toBeNull();
 });
