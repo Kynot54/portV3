@@ -44,7 +44,7 @@ test("card shows the result in the text colour at medium weight, the lead muted"
   expect(screen.getByText("I built a plugin.").className).toMatch(
     /text-muted-foreground/,
   );
-  expect(screen.getByRole("link")).toHaveTextContent(
+  expect(screen.getByRole("link").closest("[data-card]")).toHaveTextContent(
     "I built a plugin. Hiring efficiency rose over 35%.",
   );
 });

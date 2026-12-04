@@ -15,15 +15,17 @@ const entry = {
 test("cards show a drawn arrow that moves on hover or focus (critique F14)", () => {
   render(<WorkCard entry={entry} headingLevel={3} />);
   const link = screen.getByRole("link");
-  expect(link.className).toMatch(/\bgroup\b/);
-  expect(link.className).toMatch(/hover:border-foreground\/50/);
-  const arrow = link.querySelector("svg[data-card-arrow]")!;
+  const card = link.closest("[data-card]")!;
+  expect(card.className).toMatch(/\bgroup\b/);
+  expect(card.className).toMatch(/hover:border-foreground\/50/);
+  const arrow = card.querySelector("svg[data-card-arrow]")!;
   expect(arrow).toHaveAttribute("aria-hidden", "true");
   expect(arrow.getAttribute("class")).toMatch(
     /motion-safe:group-hover:translate-x-0\.5/,
   );
-  // The arrow adds nothing to the link's name.
-  expect(link).toHaveTextContent(/^AI · 2025XI built X\. It worked\.$/);
+  // The arrow sits outside the link and adds nothing to its name.
+  expect(link).toHaveAccessibleName("X");
+  expect(link.contains(arrow)).toBe(false);
 });
 
 test("Selected Work links to the full list (critique F15)", () => {

@@ -52,10 +52,25 @@ test("WorkCard shows a thumbnail only when the project has media", async () => {
   const list = await getWorkList("content/work", { WORK_SAMPLES: "1" });
   const sample = list.find((e) => e.slug === "sample-media")!;
   const { rerender } = render(<WorkCard entry={sample} headingLevel={2} />);
-  const link = screen.getByRole("link");
-  expect(link.querySelector("img")).toHaveAttribute("alt", "");
-  expect(link.querySelector("video")).not.toBeNull();
-  expect(link).toHaveAccessibleName(/Sample project with media/);
+  const card = screen.getByRole("link").closest("[data-card]")!;
+  expect(card.querySelector("img")).toHaveAttribute("alt", "");
+  expect(card.querySelector("video")).not.toBeNull();
+  expect(screen.getByRole("link")).toHaveAccessibleName(
+    "Sample project with media",
+  );
   rerender(<WorkCard entry={list[0]} headingLevel={2} />);
-  expect(screen.getByRole("link").querySelector("img, video")).toBeNull();
+  expect(
+    screen
+      .getByRole("link")
+      .closest("[data-card]")!
+      .querySelector("img, video"),
+  ).toBeNull();
+});
+
+test("a card's link is named by its title alone (screen readers hear the title, not the whole card)", async () => {
+  const [first] = await getWorkList();
+  render(<WorkCard entry={first} headingLevel={3} />);
+  expect(screen.getByRole("link")).toHaveAccessibleName(
+    "Working Entrepreneurs",
+  );
 });

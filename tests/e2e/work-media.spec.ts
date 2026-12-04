@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
 // The sample project (WORK_SAMPLES=1) is the only one with media in e2e builds.
-const SAMPLE = 'a[href="/work/sample-media"]';
+const SAMPLE = '[data-card]:has(a[href="/work/sample-media"])';
 
 /** Counts play() calls, so the checks hold whether or not a browser can decode the clip. */
 async function countPlays(page: Page) {
@@ -62,7 +62,7 @@ test.describe("card clip (mouse)", () => {
   test("keyboard focus plays; moving focus away stops", async ({ page }) => {
     await countPlays(page);
     await page.goto("/work");
-    await page.locator(SAMPLE).focus();
+    await page.locator(`${SAMPLE} a`).focus();
     await expect.poll(() => plays(page)).toBe(1);
     await page.locator('a[href="/work/ai-mind-companion"]').focus();
     await expectStopped(page);
