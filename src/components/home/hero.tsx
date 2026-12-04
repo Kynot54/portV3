@@ -38,9 +38,8 @@ export function Hero() {
       </h1>
 
       <p className="mx-auto mt-4 max-w-xl text-body-fluid text-muted-foreground">
-        I understand AI systems end to end. I fit them into how a business
-        actually works. I design the system first, then build the automations
-        and software around it.
+        I build systems that put AI to work on real problems, then ship and
+        maintain them. Most recently: document pipelines for 50+ clients.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

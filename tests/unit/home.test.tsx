@@ -10,7 +10,7 @@ const byFullText = (text: string) => (_: string, el: Element | null) =>
   el?.tagName === "P" && el.textContent === text;
 
 export const LEAD =
-  "I understand AI systems end to end. I fit them into how a business actually works. I design the system first, then build the automations and software around it.";
+  "I build systems that put AI to work on real problems, then ship and maintain them. Most recently: document pipelines for 50+ clients.";
 export const PROOF =
   "Taught ML at Cal State Fullerton · AI pipelines for 50+ clients · M.S. Software Engineering";
 
@@ -23,7 +23,7 @@ test("hero: label, h1, lead, proof line verbatim", () => {
     "I'm Kyle Whynott, an AI / software engineer.",
   );
   expect(
-    screen.getByText(/^I understand AI systems end to end\./),
+    screen.getByText(/^I build systems that put AI to work/),
   ).toHaveTextContent(LEAD);
   expect(screen.getByText(byFullText(PROOF))).toBeInTheDocument();
 });
