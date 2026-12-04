@@ -54,3 +54,12 @@ export const focusedName = (page: Page) =>
     const el = document.activeElement as HTMLElement | null;
     return el?.getAttribute("aria-label") ?? el?.textContent?.trim() ?? "";
   });
+
+/** Resolves once React has hydrated (the theme toggle names its theme only after mounting). */
+export const hydrated = (page: Page) =>
+  page.waitForFunction(() =>
+    document
+      .querySelector(".theme-toggle")
+      ?.getAttribute("aria-label")
+      ?.startsWith("Theme:"),
+  );
