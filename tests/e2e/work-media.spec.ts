@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { test, expect } from "./fixtures";
+import { test, expect, hydrated } from "./fixtures";
 
 // The sample project (WORK_SAMPLES=1) is the only one with media in e2e builds.
 const SAMPLE = 'a[href="/work/sample-media"]';
@@ -15,6 +15,11 @@ async function countPlays(page: Page) {
       return play.call(this);
     };
   });
+}
+/** Card listeners attach on hydration; acting before then is a no-op. */
+async function openWork(page: Page) {
+  await page.goto("/work");
+  await hydrated(page);
 }
 const plays = (page: Page) =>
   page.evaluate(() => (window as unknown as { __plays: number }).__plays);
@@ -43,7 +48,7 @@ test.describe("card clip (mouse)", () => {
     page,
   }) => {
     await countPlays(page);
-    await page.goto("/work");
+    await openWork(page);
     await page.locator(SAMPLE).hover();
     await expect.poll(() => plays(page)).toBe(1);
     await page.getByRole("heading", { level: 1 }).hover();
@@ -53,7 +58,7 @@ test.describe("card clip (mouse)", () => {
   test("a fast in and out, before the clip starts, still ends stopped", async ({
     page,
   }) => {
-    await page.goto("/work");
+    await openWork(page);
     await page.locator(SAMPLE).hover();
     await page.getByRole("heading", { level: 1 }).hover();
     await expectStopped(page);
@@ -61,7 +66,7 @@ test.describe("card clip (mouse)", () => {
 
   test("keyboard focus plays; moving focus away stops", async ({ page }) => {
     await countPlays(page);
-    await page.goto("/work");
+    await openWork(page);
     await page.locator(SAMPLE).focus();
     await expect.poll(() => plays(page)).toBe(1);
     await page.locator('a[href="/work/ai-mind-companion"]').focus();
@@ -71,7 +76,7 @@ test.describe("card clip (mouse)", () => {
   test("reduced motion: hover never plays", async ({ page }) => {
     await countPlays(page);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/work");
+    await openWork(page);
     await page.locator(SAMPLE).hover();
     await page.waitForTimeout(300);
     expect(await plays(page)).toBe(0);
@@ -79,7 +84,7 @@ test.describe("card clip (mouse)", () => {
 
   test("moving to another card stops the first", async ({ page }) => {
     await countPlays(page);
-    await page.goto("/work");
+    await openWork(page);
     for (const href of [
       "/work/sample-media",
       "/work/control-bh",
@@ -94,7 +99,7 @@ test.describe("card clip (mouse)", () => {
   test("the thumbnail keeps 16:9 before and after the image loads", async ({
     page,
   }) => {
-    await page.goto("/work");
+    await openWork(page);
     const box = page.locator(`${SAMPLE} [data-playing]`);
     const ratio = async () => {
       const b = (await box.boundingBox())!;
@@ -122,7 +127,7 @@ test("phones and tablets never play the card clip; a tap opens the project", asy
   });
   const page = await ctx.newPage();
   await countPlays(page);
-  await page.goto("/work");
+  await openWork(page);
   const card = page.locator(SAMPLE);
   await card.scrollIntoViewIfNeeded();
   await card.hover();
