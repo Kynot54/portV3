@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Missing } from "@/components/admin/missing";
+import { TokenNotes } from "@/components/admin/token-notes";
+import { tokenReminders } from "@/lib/admin/token-expiry";
 import { SharePanel, type PlatformState } from "@/components/admin/share-panel";
 import { parsePostSource } from "@/lib/content/fields";
 import { adminConfig, type Feature } from "@/lib/admin/config";
@@ -74,6 +76,9 @@ async function Share({
         </a>{" "}
         is live. Every platform is off until you turn it on.
       </p>
+      <TokenNotes
+        reminders={tokenReminders().filter((r) => r.token === "LinkedIn")}
+      />
       {!cfg.teaser.ok && (
         <div className="mt-6">
           <Missing what="Claude drafting" vars={cfg.teaser.missing} />
