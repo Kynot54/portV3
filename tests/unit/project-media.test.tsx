@@ -14,6 +14,14 @@ const MEDIA: WorkMedia = {
   },
 };
 
+test("ProjectImages fetches image 1 first (it is the page's largest paint)", () => {
+  render(<ProjectImages images={MEDIA.images} />);
+  const [first, second] = screen.getAllByRole("img");
+  expect(first).toHaveAttribute("fetchpriority", "high");
+  expect(first).not.toHaveAttribute("loading", "lazy");
+  expect(second).not.toHaveAttribute("fetchpriority", "high");
+});
+
 test("ProjectImages shows both images with their alt text", () => {
   render(<ProjectImages images={MEDIA.images} />);
   expect(screen.getByAltText("The dashboard")).toBeInTheDocument();
