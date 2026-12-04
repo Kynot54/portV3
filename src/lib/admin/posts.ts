@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { resolve, sep } from "node:path";
+import { basename, resolve, sep } from "node:path";
 import { parsePostSource } from "@/lib/content/fields";
 import { blogOnMain, checksFor, latestPostPrs, type PostPr } from "./github";
 import { blobSha, postStatus, type Checks, type PostStatus } from "./status";
@@ -55,8 +55,9 @@ export function buildRows(s: {
 export async function deployedSource(slug: string): Promise<string | null> {
   // A slug from the client must never become a path outside content/blog.
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
+  const safeSlug = basename(slug);
   const root = resolve(process.cwd(), "content", "blog");
-  const filePath = resolve(root, `${slug}.mdx`);
+  const filePath = resolve(root, `${safeSlug}.mdx`);
   if (filePath !== root && !filePath.startsWith(root + sep)) return null;
   try {
     return await readFile(filePath, "utf8");
