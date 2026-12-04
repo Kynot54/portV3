@@ -220,7 +220,7 @@ Borders are always 1 px hairlines in the theme's line colour. Hovering a card da
 
 - **Shape:** gently rounded (10 px). The hero and contact calls to action are 44 px tall with 20 px of side padding, which meets touch-target size.
 - **Accent (`default`):** an accent fill with black, semibold text, used only for the screen's one signal (the nav Contact pill, Send on /contact). It glows in dark mode and is flat magenta in light mode. Hover brightens it by 10%, and in dark mode the glow strengthens. Pressing dims it slightly.
-- **Solid (`solid`), the neutral primary:** a text-colour fill with page-colour semibold text (white on black in dark mode, black on white in light mode). Hover drops it to 85%. Use it for a primary action on a screen that already has its signal, such as the Home hero's "Get in touch".
+- **Solid (`solid`), the neutral primary:** a text-colour fill with page-colour semibold text (white on black in dark mode, black on white in light mode). Hover drops it to 85%. Use it for a primary action on a screen that already has its signal, such as the Home hero's "See my work" (the nav's Contact pill already carries the signal, so the hero's "Get in touch" is the outline).
 - **Outline (secondary):** a 1 px grey border with body-colour text on the page background. Hover fills it with the raise tone. It's never blue and never the accent.
 - **Focus:** a 2 px Keyword Blue outline with a 2 px offset, on every interactive element.
 
