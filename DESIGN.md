@@ -158,6 +158,9 @@ The palette is greyscale with a single signal, plus one functional blue.
 
 **The Blue Means Meaning Rule.** Blue only marks keywords and focus. If something blue isn't a link, a keyword or a focus ring, it's wrong.
 
+**The Token Accent Rule.** Never write the accent as a raw hex or rgb value in components. Use `bg-primary`, `text-primary`, `accent-glow` or `var(--primary)`. Raw values are allowed only in `globals.css`, the favicon and app icon (`icon.svg`, `apple-icon.tsx`) and the OG card (`og-card.tsx`), which can't read CSS variables. Why: a hard-coded green skips the light-mode swap to magenta, and it hides accent use from a search for the token, which is how The One Signal Rule gets broken quietly. Checked by `tests/unit/design-rules.test.ts`.
+<!-- 2026-12-03: Kyle, "Single loud accent" stays binding (2026-12-02); reason inferred, approved with "write all". -->
+
 ## Typography
 
 **Display Font:** Geist (with system-ui fallback)
@@ -169,7 +172,7 @@ The palette is greyscale with a single signal, plus one functional blue.
 ### Hierarchy
 
 - **Display** (bold, fluid 30→60 px, 1.05, `text-hero-xl`): Home's hero headline only. Tight tracking, balanced lines. Other pages' h1 use `text-hero` (bold, fluid 30→44 px, 1.1).
-- **Headline** (bold, fluid 24→32 px, 1.2): section headings such as Selected Work, About and Contact. Title Case.
+- **Headline** (bold, fluid 24→32 px, 1.2): section headings such as Selected Work, About and Contact. Title Case (see The Title Case Rule).
 - **Title** (semibold, fluid 18→22 px, 1.3): card and entry titles.
 - **Body** (regular, fluid 16→18 px, 1.6): reading text. Lead paragraphs cap at about 36rem, or 42rem in About.
 - **Label** (mono, 12 px, 0.14em, UPPERCASE): short micro-labels only, such as card kickers, tag chips and the "Open to work" line. Never for proof or sentences: those read slowly in mono caps.
@@ -177,6 +180,9 @@ The palette is greyscale with a single signal, plus one functional blue.
 ### Named Rules
 
 **The Proof Reads Loudest Rule.** Measured results are set in the text colour at medium weight; the sentence describing what was built stays muted. Work cards split their summary this way automatically.
+
+**The Title Case Rule.** Label headings (h1–h3) use Title Case. Capitalize the first word, nouns, verbs, adjectives and proper nouns. Lowercase articles, prepositions, conjunctions, "that" and phrasal-verb particles: "AI that Takes on Repetitive Work", "Built with", "See It in Action", "Sign in". These keep their own case: sentence headlines (the h1 on Home and Services), project and post titles, headings inside MDX, buttons and links ("Book a call") and metadata titles. Why: Kyle's style call. Checked, partly, by `tests/unit/design-rules.test.ts` (literal heading text only).
+<!-- 2026-11-27: Kyle corrected "That" and "On" to lowercase in Slice 8 headings. -->
 
 **The Fluid Type Rule.** Type sizes come from the fluid scale (`text-hero-xl`, `text-hero`, `text-h2`, `text-h3`, `text-body-fluid`, `text-body-sm`, `text-micro`). Don't use fixed one-off sizes for content text.
 

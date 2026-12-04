@@ -31,6 +31,7 @@ Nav order: **Work, Blog, Contact** (Home = logo link). Contact is the pill butto
 ## Design direction
 
 Dark by default; light follows `prefers-color-scheme`; manual toggle overrides and persists. Floating pill nav, one strong centered hero, primary + secondary CTA, small monospace/uppercase micro-labels, an availability note ("Open to work"). Structure inspiration: rmoon.me, lucaslima.design, vandanar.design. Take structure and restraint, never copy layouts, assets, or copy. The hero may use an original dithered/canvas visual; it must be static under `prefers-reduced-motion`.
+Before building or changing UI, read `DESIGN.md`.
 Hard rules: WCAG AA contrast (4.5:1 body text), no audio, nothing flashing more than 3 times per second, full keyboard support, visible focus states, `prefers-reduced-motion` honored.
 Design system (palette, accent rules, theme toggle, responsive and mobile nav) and later-slice notes: `docs/superpowers/specs/2026-11-25-slice-01-foundation-design.md`. Each slice's design lives in `docs/superpowers/specs/`, its plan in `docs/plans/slice-NN.md`.
 
