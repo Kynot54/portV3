@@ -34,7 +34,7 @@ export function Hero() {
         id="hero-title"
         className="mt-5 text-hero-xl font-bold tracking-tight text-balance"
       >
-        I&apos;m Kyle Whynott, an AI engineer.
+        I&apos;m Kyle Whynott, an AI / software engineer.
       </h1>
 
       <p className="mx-auto mt-4 max-w-xl text-body-fluid text-muted-foreground">

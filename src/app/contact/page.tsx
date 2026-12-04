@@ -19,7 +19,7 @@ export default function ContactPage() {
     <section className="mx-auto w-full max-w-5xl px-gutter py-section">
       <h1 className="text-hero font-bold tracking-tight">Contact</h1>
       <p className="mt-4 max-w-2xl text-body-fluid text-muted-foreground">
-        I&apos;m looking for my next role as an AI or software engineer. Send a
+        I&apos;m looking for my next role as an AI / software engineer. Send a
         message or book a call. I reply within 2–3 business days.
       </p>
       <ServicesLinkLine className="mt-3 max-w-2xl" />

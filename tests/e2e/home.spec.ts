@@ -226,7 +226,7 @@ test.describe("home sections", () => {
     await page.goto("/");
     const headings = await page.locator("main h1, main h2").allTextContents();
     expect(headings.map((h) => h.trim())).toEqual([
-      "I'm Kyle Whynott, an AI engineer.",
+      "I'm Kyle Whynott, an AI / software engineer.",
       "Selected Work",
       "About",
       "Contact",
@@ -257,12 +257,16 @@ test.describe("home sections", () => {
     await page.goto("/");
     const cards = page.locator("#work li a");
     await expect(cards).toHaveCount(3);
-    const slugs = ["working-entrepreneurs", "control-bh", "ulti-health"];
+    const slugs = [
+      "working-entrepreneurs",
+      "control-bh",
+      "video-interview-plugin",
+    ];
     for (const [i, c] of (await cards.all()).entries())
       await expect(c).toHaveAttribute("href", `/work/${slugs[i]}`);
     await expect(cards.nth(0)).toContainText("Working Entrepreneurs");
     await expect(cards.nth(1)).toContainText("C.O.N.T.R.O.L. BH");
-    await expect(cards.nth(2)).toContainText("Ulti-Health");
+    await expect(cards.nth(2)).toContainText("Video-interview plugin");
   });
 
   test("both Get in touch buttons go to /contact", async ({ page }) => {

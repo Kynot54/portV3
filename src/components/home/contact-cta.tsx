@@ -15,7 +15,7 @@ export function ContactCta() {
             Contact
           </h2>
           <p className="mt-3 max-w-xl text-body-fluid text-muted-foreground">
-            I&apos;m looking for my next role as an AI or software engineer.
+            I&apos;m looking for my next role as an AI / software engineer.
             Let&apos;s talk.
           </p>
           <ServicesLinkLine className="mt-3 max-w-xl" />

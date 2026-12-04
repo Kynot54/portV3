@@ -20,7 +20,7 @@ test("hero: label, h1, lead, proof line verbatim", () => {
     screen.getByText(byFullText("Open to work · AI / Software Engineer")),
   ).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "I'm Kyle Whynott, an AI engineer.",
+    "I'm Kyle Whynott, an AI / software engineer.",
   );
   expect(
     screen.getByText(/^I understand AI systems end to end\./),
@@ -101,7 +101,7 @@ const FIXTURE_THREE = [
 const ABOUT =
   "I grew up with analog, came of age with digital, and adapted and evolved with AI. I've lived with all three, so I can explain each one plainly and connect them. I designed and taught a machine learning course to 40+ students at Cal State Fullerton, and I've taught C++ from object-oriented design up to data structures.";
 const CONTACT =
-  "I'm looking for my next role as an AI or software engineer. Let's talk.";
+  "I'm looking for my next role as an AI / software engineer. Let's talk.";
 
 test("SelectedWork renders one linked card per entry with label, title, summary", () => {
   render(<SelectedWork entries={FIXTURE_THREE} />);

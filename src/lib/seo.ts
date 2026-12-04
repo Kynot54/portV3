@@ -7,7 +7,7 @@ import {
 
 /** The site's description: Home, link previews, search results (Kyle signs off). */
 export const SITE_DESCRIPTION =
-  "I'm Kyle Whynott, an AI and software engineer. I build production-grade generative AI applications end to end, from document pipelines to web and mobile apps.";
+  "I'm Kyle Whynott, an AI / software engineer. I build production-grade generative AI applications end to end, from document pipelines to web and mobile apps.";
 
 export const PAGE_DESCRIPTIONS = {
   work: "Selected projects I've built and shipped, from AI pipelines at Working Entrepreneurs to full-stack apps, each with its context, what I built, and the result.",
@@ -15,7 +15,7 @@ export const PAGE_DESCRIPTIONS = {
   services:
     "I build websites and custom software for founders and small businesses, and I teach teams to use technology and AI. It starts with a free call.",
   contact:
-    "Send me a message or book a 30-minute intro call. I'm looking for my next role as an AI or software engineer and reply within 2–3 business days.",
+    "Send me a message or book a 30-minute intro call. I'm looking for my next role as an AI / software engineer and reply within 2–3 business days.",
 };
 
 /** Shortens to `max` characters at a word boundary, ending in "…" when cut. */
