@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { test, expect } from "./fixtures";
+import { test, expect, hydrated } from "./fixtures";
 
 // The sample project (WORK_SAMPLES=1) is the only one with media in e2e builds.
 const SAMPLE = '[data-card]:has(a[href="/work/sample-media"])';
@@ -25,11 +25,15 @@ async function expectStopped(page: Page) {
     "data-playing",
     "false",
   );
-  const state = await card.locator("video").evaluate((v: HTMLVideoElement) => ({
-    paused: v.paused,
-    t: v.currentTime,
-  }));
-  expect(state).toEqual({ paused: true, t: 0 });
+  // WebKit can report the rewind a moment after the pause.
+  await expect
+    .poll(() =>
+      card.locator("video").evaluate((v: HTMLVideoElement) => ({
+        paused: v.paused,
+        t: v.currentTime,
+      })),
+    )
+    .toEqual({ paused: true, t: 0 });
 }
 
 test.describe("card clip (mouse)", () => {
@@ -37,6 +41,16 @@ test.describe("card clip (mouse)", () => {
     ({ viewport }) => (viewport?.width ?? 0) < 1440,
     "hover behaviour is checked on the desktop projects",
   );
+  // Card listeners attach on hydration; hovering or focusing before then does
+  // nothing (seen once on WebKit in CI). Every navigation here waits for it.
+  test.beforeEach(({ page }) => {
+    const goto = page.goto.bind(page);
+    page.goto = async (...args) => {
+      const res = await goto(...args);
+      await hydrated(page);
+      return res;
+    };
+  });
   // A browser that can't decode the sample clip logs nothing; nothing to allow.
 
   test("hover plays; moving away stops, rewinds and shows the still", async ({

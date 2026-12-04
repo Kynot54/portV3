@@ -107,6 +107,20 @@ test("leaving before play resolves ends paused, with the still showing", async (
   expect(box).toHaveAttribute("data-playing", "false");
 });
 
+test("leaving before play resolves also rewinds frames that played meanwhile", async () => {
+  // WebKit can run a few frames between a pause and the late play() result.
+  let resolve!: () => void;
+  play.mockImplementation(
+    () => new Promise<void>((r) => (resolve = () => r())),
+  );
+  const { card, video } = renderCard();
+  await act(async () => fireEvent.pointerEnter(card));
+  await act(async () => fireEvent.pointerLeave(card));
+  video!.currentTime = 0.06;
+  await act(async () => resolve());
+  expect(video!.currentTime).toBe(0);
+});
+
 test("no clip: a still only, nothing on hover", async () => {
   const { card, video } = renderCard({ ...MEDIA, clip: null });
   expect(video).toBeNull();

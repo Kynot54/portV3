@@ -55,9 +55,12 @@ export function CardMedia({
       const mine = ++run;
       setPlaying(true);
       v.play().then(
-        // Left before the clip started: make sure it ends paused.
+        // Left before the clip started: make sure it ends paused and rewound
+        // (WebKit can play a few frames before this result arrives).
         () => {
-          if (!active) v.pause();
+          if (active) return;
+          v.pause();
+          v.currentTime = 0;
         },
         // The browser can't play it: keep the still.
         () => {

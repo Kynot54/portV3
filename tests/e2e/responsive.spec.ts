@@ -1,4 +1,4 @@
-import { test, expect, ROUTES } from "./fixtures";
+import { test, expect, hydrated, ROUTES } from "./fixtures";
 
 // Viewport sweeps run once, on desktop Chromium.
 test.beforeEach(({}, info) =>
@@ -56,14 +56,6 @@ test("menu button below 640px, full pill from 640px", async ({ page }) => {
       .getByRole("link", { name: "Work" }),
   ).toBeVisible();
 });
-
-const hydrated = (page: import("@playwright/test").Page) =>
-  page.waitForFunction(() =>
-    document
-      .querySelector(".theme-toggle")
-      ?.getAttribute("aria-label")
-      ?.startsWith("Theme:"),
-  );
 
 const focused = (page: import("@playwright/test").Page) =>
   page.evaluate(() => {
