@@ -52,11 +52,7 @@ test("the hero's Send a message jumps to the form", async ({ page }) => {
   await expect(page.locator("#message")).toBeInViewport();
 });
 
-for (const slug of [
-  "control-bh",
-  "video-interview-plugin",
-  "working-entrepreneurs",
-])
+for (const slug of ["control-bh", "working-entrepreneurs"])
   test(`the ${slug} card opens its Work page`, async ({ page }) => {
     await page.goto("/services");
     await page.locator(`main a[href="/work/${slug}"]`).click();

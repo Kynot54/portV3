@@ -257,16 +257,12 @@ test.describe("home sections", () => {
     await page.goto("/");
     const cards = page.locator("#work li a");
     await expect(cards).toHaveCount(3);
-    const slugs = [
-      "working-entrepreneurs",
-      "control-bh",
-      "video-interview-plugin",
-    ];
+    const slugs = ["working-entrepreneurs", "control-bh", "ulti-health"];
     for (const [i, c] of (await cards.all()).entries())
       await expect(c).toHaveAttribute("href", `/work/${slugs[i]}`);
     await expect(cards.nth(0)).toContainText("Working Entrepreneurs");
     await expect(cards.nth(1)).toContainText("C.O.N.T.R.O.L. BH");
-    await expect(cards.nth(2)).toContainText("Video-interview plugin");
+    await expect(cards.nth(2)).toContainText("Ulti-Health");
   });
 
   test("both Get in touch buttons go to /contact", async ({ page }) => {

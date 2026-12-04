@@ -19,7 +19,7 @@ test("WorkCard links to its page and uses the requested heading level", async ()
   );
 });
 
-test("/work list: h1 Work, five cards in order, h2 titles, list role", async () => {
+test("/work list: h1 Work, four cards in order, h2 titles, list role", async () => {
   render(<WorkList entries={await getWorkList()} />);
   expect(
     screen.getByRole("heading", { level: 1, name: "Work" }),
@@ -30,10 +30,9 @@ test("/work list: h1 Work, five cards in order, h2 titles, list role", async () 
     "/work/working-entrepreneurs",
     "/work/control-bh",
     "/work/ulti-health",
-    "/work/video-interview-plugin",
     "/work/ai-mind-companion",
   ]);
-  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(5);
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(4);
 });
 
 import { MediaPlaceholder } from "@/components/work/media-placeholder";

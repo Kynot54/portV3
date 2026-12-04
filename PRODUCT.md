@@ -73,7 +73,7 @@ These are binding (Kyle, 2026-12-02); a design uplift keeps them:
 ## Evidence on Hand
 
 - `content/source/resume.md`: the authoritative facts.
-- **Five projects** in `content/work/`: Working Entrepreneurs (a document ingestion pipeline for 50+ clients), Control BH, the video interview plugin, Ulti-Health and AI Mind Companion.
+- **Four projects** in `content/work/`: Working Entrepreneurs (a document ingestion pipeline for 50+ clients), Control BH, Ulti-Health and AI Mind Companion.
 - **Teaching:** an ML course taught to 40+ students at Cal State Fullerton, and C++ as teacher of record.
 - **The first blog post** in `content/blog/`.
 - **Absent, and never to be fabricated:**
