@@ -7,7 +7,6 @@ const A11Y_ROUTES = [
   "/work/working-entrepreneurs",
   "/work/control-bh",
   "/work/ulti-health",
-  "/work/video-interview-plugin",
   "/work/ai-mind-companion",
   "/work/sample-media",
   "/blog/sample-formatting",

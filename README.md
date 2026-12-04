@@ -47,7 +47,7 @@ Each project can show two images and one optional short clip.
 - **Cards:** image 1 is the thumbnail. On a mouse or trackpad, the clip plays while the card is hovered or keyboard-focused, and stops when the pointer or focus leaves. Phones, tablets and anyone with reduced motion on see the still.
 - **Project page:** both images near the top. The clip (if any) sits under "See It in Action", with controls, and never starts by itself.
 
-Put the files in `public/images/work/<slug>/`, using the slugs `working-entrepreneurs`, `control-bh`, `video-interview-plugin`, `ulti-health` and `ai-mind-companion`:
+Put the files in `public/images/work/<slug>/`, using the slugs `working-entrepreneurs`, `control-bh`, `ulti-health` and `ai-mind-companion`:
 
 | File                        | Spec                                                                                                                                                 |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |

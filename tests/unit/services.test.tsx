@@ -36,11 +36,7 @@ test("the approved headline, three offers, training, three projects, four steps"
   expect(
     screen.getByRole("heading", { name: "Teaching Your Team" }),
   ).toBeInTheDocument();
-  for (const slug of [
-    "control-bh",
-    "video-interview-plugin",
-    "working-entrepreneurs",
-  ])
+  for (const slug of ["control-bh", "working-entrepreneurs"])
     expect(
       document.querySelector(`a[href="/work/${slug}"]`),
       slug,

@@ -160,9 +160,9 @@ test("real featured work matches the approved cards", async () => {
       "I built and maintained a nonprofit web app for 1,000+ users. Donations rose 40%.",
     ],
     [
-      "Web · 2024",
-      "Video-interview plugin",
-      "I built a video-interview plugin that screened 100+ applicants. Hiring efficiency rose over 35%.",
+      "AI · Mobile · 2025–26",
+      "Ulti-Health",
+      "I built a wellness app that plans workouts and meals from the user's own data.",
     ],
   ]);
 });
@@ -206,17 +206,6 @@ const CLAIMS: [copyFragment: string, resumePhrases: string[]][] = [
     "Shipped in under two weeks, then maintained for a year.",
     ["under 2 weeks", "continual maintenance for a year"],
   ],
-  [
-    "I built a video-interview plugin that screened 100+ applicants. Hiring efficiency rose over 35%.",
-    ["100+ applicants", "hiring efficiency by over 35%"],
-  ],
-  [
-    "had 100+ applicants to screen, and screening took management hundreds of hours",
-    ["100+ applicants", "100s of working hours"],
-  ],
-  ["100+ applicants screened.", ["100+ applicants"]],
-  ["Hiring efficiency up over 35%.", ["hiring efficiency by over 35%"]],
-  ["Hundreds of management hours saved.", ["100s of working hours"]],
   ["40+ students", ["40+ students"]],
   ["built AI pipelines for 50+ clients", ["over 50 clients"]],
   [
@@ -354,12 +343,11 @@ test("resume Ulti-Health entry uses the approved stack", async () => {
   expect(section).not.toMatch(/Kotlin|Swift|Tower|Fly\.io|GitHub Actions/);
 });
 
-test("getWorkList returns all five real entries in list order", async () => {
+test("getWorkList returns all four real entries in list order", async () => {
   expect((await getWorkList()).map((e) => e.slug)).toEqual([
     "working-entrepreneurs",
     "control-bh",
     "ulti-health",
-    "video-interview-plugin",
     "ai-mind-companion",
   ]);
 });
@@ -536,4 +524,13 @@ test("the media sample has two images and a clip", async () => {
   expect(sample.media?.images).toHaveLength(2);
   expect(sample.media?.clip?.src).toBe("/images/work/sample-media/clip.mp4");
   expect(sample.featured).toBe(false);
+});
+
+test("O'Hagan Electrical stays off the site (Kyle, 2026-12-03)", async () => {
+  const { execSync } = await import("node:child_process");
+  const hits = execSync(
+    "git grep --untracked -il -e \"o'hagan\" -e 'video-interview' -- content/work src public || true",
+    { encoding: "utf8" },
+  ).trim();
+  expect(hits).toBe("");
 });

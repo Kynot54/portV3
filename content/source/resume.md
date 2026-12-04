@@ -11,6 +11,7 @@ Changes from the PDF:
 - AI Mind Companion: voice-assistant, dementia-flagging, FastAPI, Cloud Functions, JSONL vector store facts, per Kyle, 2026-11-26
 - Teacher of Record, the C++ class size, and the certifications below added from Kyle's CV for the Services training offer, per Kyle, 2026-11-26 (only what that offer needs)
 - Working Entrepreneurs: the pipeline is an automated document ingestion pipeline that reads filled-in form fields, processes loan applications and provides AI insights, per Kyle, 2026-11-27
+- O'Hagan Electrical: keep it OFF the site entirely (no project page, card or mention), per Kyle, 2026-12-03
 - O'Hagan Electrical: hiring efficiency over 35% (was "over 50%"; both are estimates, Kyle chose the safe figure), per Kyle, 2026-11-26
 Never add a phone number or personal email here.
 -->

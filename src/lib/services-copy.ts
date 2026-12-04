@@ -35,11 +35,6 @@ export const SERVICES_COPY = {
       text: "A donation web app for a nonprofit, built in under two weeks and maintained for a year. 1,000+ users; donations rose 40%.",
     },
     {
-      slug: "video-interview-plugin",
-      title: "O'Hagan Electrical",
-      text: "A video-interview plugin that screened 100+ applicants. Hiring efficiency rose over 35%.",
-    },
-    {
       slug: "working-entrepreneurs",
       title: "Working Entrepreneurs",
       text: "Pipelines for 50+ clients that cut manual review by 50%.",
