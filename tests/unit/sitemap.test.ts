@@ -63,11 +63,12 @@ test("never lists /blog/none or /api", () => {
   );
 });
 
-test("every page in src/app is in the sitemap when everything is on", async () => {
+test("every public page in src/app is in the sitemap when everything is on", async () => {
   const { globSync } = await import("node:fs");
-  const pages = globSync("src/app/**/page.tsx").map(
-    (f) => f.replace(/^src\/app/, "").replace(/\/?page\.tsx$/, "") || "/",
-  );
+  const pages = globSync("src/app/**/page.tsx")
+    .map((f) => f.replace(/^src\/app/, "").replace(/\/?page\.tsx$/, "") || "/")
+    // The admin is private: noindex, out of the sitemap (admin design doc).
+    .filter((r) => !r.startsWith("/admin"));
   const u = urls(
     buildSitemap({ work, posts: [post("a", "2026-01-01")], services: true }),
   ).map((x) => new URL(x).pathname);
@@ -78,4 +79,11 @@ test("every page in src/app is in the sitemap when everything is on", async () =
       route,
     ).toBe(true);
   }
+});
+
+test("never lists the admin", () => {
+  const u = urls(
+    buildSitemap({ work, posts: [post("a", "2026-01-01")], services: true }),
+  );
+  expect(u.some((x) => x.includes("/admin"))).toBe(false);
 });

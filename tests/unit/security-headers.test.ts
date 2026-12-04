@@ -11,7 +11,7 @@ const PROD_CSP = [
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://github.com",
   "upgrade-insecure-requests",
 ].join("; ");
 

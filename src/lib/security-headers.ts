@@ -52,7 +52,8 @@ export function securityHeaders(env: Env): { key: string; value: string }[] {
     ["frame-ancestors", ["'none'"]],
     ["object-src", ["'none'"]],
     ["base-uri", ["'self'"]],
-    ["form-action", ["'self'"]],
+    // GitHub: the admin's sign-in form redirects there (OAuth).
+    ["form-action", ["'self'", "https://github.com"]],
   ];
   const policy = [
     ...csp.map(([name, values]) => `${name} ${values.join(" ")}`),
