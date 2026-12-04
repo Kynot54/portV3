@@ -163,3 +163,9 @@ test("project titles are h3 headings inside a list", () => {
   ).toEqual(["Working Entrepreneurs", "C.O.N.T.R.O.L. BH", "Ulti-Health"]);
   expect(screen.getByRole("list")).toHaveAttribute("role", "list");
 });
+
+test("About shows Kyle's headshot, named for screen readers", () => {
+  render(<About />);
+  const img = screen.getByRole("img", { name: "Kyle Whynott" });
+  expect(img.getAttribute("src")).toMatch(/headshot/);
+});
