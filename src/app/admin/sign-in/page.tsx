@@ -7,7 +7,7 @@ export default function SignInPage() {
   const cfg = adminConfig().signIn;
   return (
     <>
-      <h1 className="text-hero font-bold tracking-tight">Sign In</h1>
+      <h1 className="text-hero font-bold tracking-tight">Sign in</h1>
       <p className="mt-4 text-body-fluid text-muted-foreground">
         Only the site owner can sign in.
       </p>
