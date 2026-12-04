@@ -2,11 +2,14 @@
 
 .three-eras {
   --te-grain: #d4d4d4;
-  --te-line: #c8c8c8;
-  --te-strong: #8f8f8f;
+  --te-line: #b0b0b0;
+  --te-strong: #737373;
   position: relative;
-  height: clamp(160px, 18vw, 220px);
-  margin-top: 2.5rem;
+  /* Sized to the 1200x200 art, so phones don't get an empty box (F8).
+     Capped so a project still shows on the first screen (F3). */
+  aspect-ratio: 6 / 1;
+  width: 100%;
+  margin-top: 2rem;
   overflow: hidden;
   /* soft left/right edges */
   mask-image: linear-gradient(
@@ -83,12 +86,17 @@
   stroke: var(--te-strong);
 }
 
+/* Text colour, not the accent: on Home only the nav Contact pill and the
+   "Open to work" dot are green (DESIGN.md, The One Signal Rule). The points
+   stay brighter than the grey waves so they still read as travelling. */
 .te-point {
-  fill: var(--primary);
+  fill: var(--foreground);
 }
 
-.dark .te-point {
-  filter: drop-shadow(0 0 5px rgb(57 255 20 / 0.85));
+/* The Pause control, or the band being off screen, freezes every loop. */
+[data-motion][data-paused] .three-eras *,
+[data-motion][data-offscreen] .three-eras * {
+  animation-play-state: paused !important;
 }
 
 /* Waves flow left → right toward the network; one loop = 240 user units. */

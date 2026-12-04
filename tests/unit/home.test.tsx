@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { Hero } from "@/components/home/hero";
 import { SelectedWork } from "@/components/home/selected-work";
 import { About } from "@/components/home/about";
@@ -10,7 +10,7 @@ const byFullText = (text: string) => (_: string, el: Element | null) =>
   el?.tagName === "P" && el.textContent === text;
 
 export const LEAD =
-  "I understand AI systems end to end. I fit them into how a business actually works. I design the system first, then build the automations and software around it.";
+  "I build systems that put AI to work on real problems, then ship and maintain them. Most recently: document pipelines for 50+ clients.";
 export const PROOF =
   "Taught ML at Cal State Fullerton · AI pipelines for 50+ clients · M.S. Software Engineering";
 
@@ -20,19 +20,20 @@ test("hero: label, h1, lead, proof line verbatim", () => {
     screen.getByText(byFullText("Open to work · AI / Software Engineer")),
   ).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "I'm Kyle Whynott, an AI engineer.",
+    "I'm Kyle Whynott, an AI / software engineer.",
   );
   expect(
-    screen.getByText(/^I understand AI systems end to end\./),
+    screen.getByText(/^I build systems that put AI to work/),
   ).toHaveTextContent(LEAD);
   expect(screen.getByText(byFullText(PROOF))).toBeInTheDocument();
 });
 
-test("hero CTAs: accent Get in touch → /contact, quiet See my work → #work", () => {
+test("hero CTAs: neutral solid Get in touch → /contact, outline See my work → #work; no accent", () => {
   render(<Hero />);
   const primary = screen.getByRole("link", { name: "Get in touch →" });
   expect(primary).toHaveAttribute("href", "/contact");
-  expect(primary.className).toContain("bg-primary");
+  expect(primary.className).toContain("bg-foreground");
+  expect(primary.className).not.toMatch(/bg-primary|accent-glow/);
   const secondary = screen.getByRole("link", { name: "See my work" });
   expect(secondary).toHaveAttribute("href", "#work");
   expect(secondary.className).not.toMatch(/bg-primary|text-keyword/);
@@ -100,14 +101,14 @@ const FIXTURE_THREE = [
 const ABOUT =
   "I grew up with analog, came of age with digital, and adapted and evolved with AI. I've lived with all three, so I can explain each one plainly and connect them. I designed and taught a machine learning course to 40+ students at Cal State Fullerton, and I've taught C++ from object-oriented design up to data structures.";
 const CONTACT =
-  "I'm looking for my next role as an AI or software engineer. Let's talk.";
+  "I'm looking for my next role as an AI / software engineer. Let's talk.";
 
 test("SelectedWork renders one linked card per entry with label, title, summary", () => {
   render(<SelectedWork entries={FIXTURE_THREE} />);
   expect(
     screen.getByRole("heading", { level: 2, name: "Selected Work" }),
   ).toBeInTheDocument();
-  const cards = screen.getAllByRole("link");
+  const cards = within(screen.getByRole("list")).getAllByRole("link");
   expect(cards).toHaveLength(3);
   cards.forEach((c, i) => expect(c).toHaveAttribute("href", `/work/e${i + 1}`));
   expect(cards[0]).toHaveTextContent("AI · 2025–26");
@@ -116,7 +117,7 @@ test("SelectedWork renders one linked card per entry with label, title, summary"
   expect(document.getElementById("work")).not.toBeNull();
 });
 
-test("About and Contact copy verbatim; Contact CTA is accent → /contact", () => {
+test("About and Contact copy verbatim; Contact CTA is neutral solid → /contact", () => {
   render(
     <>
       <About />
@@ -133,7 +134,8 @@ test("About and Contact copy verbatim; Contact CTA is accent → /contact", () =
   expect(screen.getByText(byFullText(CONTACT))).toBeInTheDocument();
   const cta = screen.getByRole("link", { name: "Get in touch →" });
   expect(cta).toHaveAttribute("href", "/contact");
-  expect(cta.className).toContain("bg-primary");
+  expect(cta.className).toContain("bg-foreground");
+  expect(cta.className).not.toMatch(/bg-primary|accent-glow/);
 });
 
 test("no generational label anywhere on Home", () => {

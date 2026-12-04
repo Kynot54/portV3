@@ -15,7 +15,8 @@ const bandAnimations = (page: Page) =>
   });
 
 test.describe("three eras visual", () => {
-  test("visual animates by default", async ({ page }) => {
+  test("visual animates by default", async ({ page }, info) => {
+    test.skip(info.project.name === "mobile", "the band is hidden on phones");
     await page.goto("/");
     expect(await bandAnimations(page)).toBeGreaterThan(0);
   });
@@ -43,13 +44,26 @@ test.describe("three eras visual", () => {
     await ctx.close();
   });
 
-  test("band sits below the proof line at 320, 375 and 1440 and at 200% zoom", async ({
+  test("band is hidden below 640px, where it reads as noise", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "desktop", "viewport set explicitly");
+    await page.setViewportSize({ width: 639, height: 800 });
+    await page.goto("/");
+    await expect(page.locator(".three-eras")).toBeHidden();
+    await expect(
+      page.getByRole("button", { name: "Pause animation" }),
+    ).toBeHidden();
+    await page.setViewportSize({ width: 640, height: 800 });
+    await expect(page.locator(".three-eras")).toBeVisible();
+  });
+
+  test("band sits below the proof line at 640 and 1440 and at 200% zoom", async ({
     page,
   }, info) => {
     test.skip(info.project.name !== "desktop", "viewport sweep runs once");
     for (const [w, h, zoom] of [
-      [320, 640, 1],
-      [375, 667, 1],
+      [640, 800, 1],
       [1440, 900, 1],
       [1280, 800, 2],
     ] as const) {
@@ -87,11 +101,13 @@ test.describe("three eras visual", () => {
     await page.waitForLoadState("load");
     const late = (await page.locator(".three-eras").boundingBox())!.height;
     expect(late).toBe(early);
-    expect(late).toBeGreaterThanOrEqual(160);
-    expect(late).toBeLessThanOrEqual(220);
+    // Sized to its 6:1 art, so no empty box around a small drawing (F8).
+    const w = (await page.locator(".three-eras").boundingBox())!.width;
+    expect(Math.abs(late - w / 6)).toBeLessThanOrEqual(2);
+    expect(late).toBeLessThanOrEqual(150);
   });
 
-  test("points use the accent; lines don't", async ({ page }) => {
+  test("neither points nor lines use the accent", async ({ page }) => {
     await page.goto("/");
     const r = await page.evaluate(() => {
       const probe = document.createElement("span");
@@ -108,7 +124,7 @@ test.describe("three eras visual", () => {
       return { accent, pts, lines };
     });
     expect(r.pts.length).toBeGreaterThan(0);
-    expect(r.pts.every((f) => f === r.accent)).toBe(true);
+    expect(r.pts.some((f) => f === r.accent)).toBe(false);
     expect(r.lines.length).toBeGreaterThan(0);
     expect(r.lines.some((s) => s === r.accent)).toBe(false);
   });
@@ -164,6 +180,45 @@ test.describe("hero text wrapping", () => {
   }
 });
 
+test.describe("band motion control", () => {
+  test("Pause stops every animation in the band; Play resumes it", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name === "mobile", "the band is hidden on phones");
+    await page.goto("/");
+    const states = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll(".three-eras *")]
+          .map((el) => getComputedStyle(el))
+          .filter((cs) => cs.animationName !== "none")
+          .map((cs) => cs.animationPlayState),
+      );
+    expect((await states()).length).toBeGreaterThan(0);
+    await page.getByRole("button", { name: "Pause animation" }).click();
+    expect((await states()).every((s) => s === "paused")).toBe(true);
+    await page.getByRole("button", { name: "Play animation" }).click();
+    expect((await states()).every((s) => s === "running")).toBe(true);
+  });
+});
+
+test.describe("proof above the fold", () => {
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    test(`the first project's title is on the first screen at ${width}x${height}`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== "desktop", "viewport set explicitly");
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const title = page.locator("#work h3").first();
+      const box = (await title.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(height);
+    });
+  }
+});
+
 test.describe("home sections", () => {
   test("sections appear in order: hero, Selected Work, About, Contact", async ({
     page,
@@ -171,7 +226,7 @@ test.describe("home sections", () => {
     await page.goto("/");
     const headings = await page.locator("main h1, main h2").allTextContents();
     expect(headings.map((h) => h.trim())).toEqual([
-      "I'm Kyle Whynott, an AI engineer.",
+      "I'm Kyle Whynott, an AI / software engineer.",
       "Selected Work",
       "About",
       "Contact",
@@ -200,14 +255,18 @@ test.describe("home sections", () => {
     page,
   }) => {
     await page.goto("/");
-    const cards = page.locator("#work a");
+    const cards = page.locator("#work li a");
     await expect(cards).toHaveCount(3);
-    const slugs = ["working-entrepreneurs", "control-bh", "ulti-health"];
+    const slugs = [
+      "working-entrepreneurs",
+      "control-bh",
+      "video-interview-plugin",
+    ];
     for (const [i, c] of (await cards.all()).entries())
       await expect(c).toHaveAttribute("href", `/work/${slugs[i]}`);
     await expect(cards.nth(0)).toContainText("Working Entrepreneurs");
     await expect(cards.nth(1)).toContainText("C.O.N.T.R.O.L. BH");
-    await expect(cards.nth(2)).toContainText("Ulti-Health");
+    await expect(cards.nth(2)).toContainText("Video-interview plugin");
   });
 
   test("both Get in touch buttons go to /contact", async ({ page }) => {

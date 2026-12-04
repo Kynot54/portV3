@@ -16,6 +16,11 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     ".lighthouseci/**",
+    // Third-party design tooling (Impeccable) installed by Kyle.
+    ".agents/**",
+    ".claude/skills/**",
+    ".github/skills/**",
+    ".codex/**",
     ".superpowers/**",
   ]),
 ]);

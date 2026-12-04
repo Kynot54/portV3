@@ -46,7 +46,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const body = await renderMdx(post.body);
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-gutter py-section">
+    <article className="mx-auto w-full max-w-read px-gutter py-section">
       <Link
         href="/blog"
         className="link inline-flex min-h-11 items-center text-sm"
@@ -55,7 +55,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       </Link>
       <h1 className="mt-8 text-hero font-bold tracking-tight">{post.title}</h1>
       <PostMeta post={post} className="mt-4" />
-      <div className="mt-10">{body}</div>
+      <div className="mt-10 text-pretty">{body}</div>
     </article>
   );
 }

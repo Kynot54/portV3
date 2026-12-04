@@ -160,9 +160,9 @@ test("real featured work matches the approved cards", async () => {
       "I built and maintained a nonprofit web app for 1,000+ users. Donations rose 40%.",
     ],
     [
-      "AI · Mobile · 2025–26",
-      "Ulti-Health",
-      "I built a wellness app that plans workouts and meals from the user's own data.",
+      "Web · 2024",
+      "Video-interview plugin",
+      "I built a video-interview plugin that screened 100+ applicants. Hiring efficiency rose over 35%.",
     ],
   ]);
 });

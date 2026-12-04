@@ -9,6 +9,11 @@ export const HERO_PROOF = [
   "M.S. Software Engineering",
 ];
 
+/** Proof items that link to the project behind the claim. */
+const PROOF_LINKS: Record<string, string> = {
+  "AI pipelines for 50+ clients": "/work/working-entrepreneurs",
+};
+
 export function Hero() {
   return (
     <section
@@ -25,21 +30,23 @@ export function Hero() {
         <span className="whitespace-nowrap">AI / Software Engineer</span>
       </p>
 
-      <h1 id="hero-title" className="mt-5 text-hero font-bold tracking-tight">
-        I&apos;m Kyle Whynott, an AI engineer.
+      <h1
+        id="hero-title"
+        className="mt-5 text-hero-xl font-bold tracking-tight text-balance"
+      >
+        I&apos;m Kyle Whynott, an AI / software engineer.
       </h1>
 
       <p className="mx-auto mt-4 max-w-xl text-body-fluid text-muted-foreground">
-        I understand AI systems end to end. I fit them into how a business
-        actually works. I design the system first, then build the automations
-        and software around it.
+        I build systems that put AI to work on real problems, then ship and
+        maintain them. Most recently: document pipelines for 50+ clients.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/contact"
           className={cn(
-            buttonVariants({ variant: "default" }),
+            buttonVariants({ variant: "solid" }),
             "h-11 px-5 text-sm",
           )}
         >
@@ -56,13 +63,19 @@ export function Hero() {
         </Link>
       </div>
 
-      <p className="micro-label mx-auto mt-8 max-w-5xl text-balance text-muted-foreground">
+      <p className="mx-auto mt-8 max-w-5xl text-body-sm text-balance text-foreground">
         {HERO_PROOF.map((item, i) => (
           <span key={item}>
             {i > 0 && " "}
             {/* The separator ends a line rather than starting one. */}
-            <span data-proof-item className="sm:whitespace-nowrap">
-              {item}
+            <span data-proof-item className="whitespace-nowrap">
+              {PROOF_LINKS[item] ? (
+                <Link href={PROOF_LINKS[item]} className="link">
+                  {item}
+                </Link>
+              ) : (
+                item
+              )}
               {i < HERO_PROOF.length - 1 && " ·"}
             </span>
           </span>

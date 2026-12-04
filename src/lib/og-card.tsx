@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 /** Link-preview card size (LinkedIn, Slack, X). */
 export const CARD_SIZE = { width: 1200, height: 630 };
 export const CARD_TYPE = "image/png";
-export const HOME_CARD_TITLE = "I'm Kyle Whynott, an AI engineer.";
+export const HOME_CARD_TITLE = "I'm Kyle Whynott, an AI / software engineer.";
 
 // Lives in seo.ts so pages can use it without loading the card's font.
 export { cardAlt } from "@/lib/seo";

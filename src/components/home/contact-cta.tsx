@@ -7,7 +7,7 @@ export function ContactCta() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="mx-auto w-full max-w-5xl px-gutter py-section"
+      className="mx-auto w-full max-w-5xl px-gutter pb-section"
     >
       <div className="flex flex-col items-start gap-6 rounded-2xl border p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
@@ -15,7 +15,7 @@ export function ContactCta() {
             Contact
           </h2>
           <p className="mt-3 max-w-xl text-body-fluid text-muted-foreground">
-            I&apos;m looking for my next role as an AI or software engineer.
+            I&apos;m looking for my next role as an AI / software engineer.
             Let&apos;s talk.
           </p>
           <ServicesLinkLine className="mt-3 max-w-xl" />
@@ -23,7 +23,7 @@ export function ContactCta() {
         <Link
           href="/contact"
           className={cn(
-            buttonVariants({ variant: "default" }),
+            buttonVariants({ variant: "solid" }),
             "h-11 shrink-0 px-5 text-sm",
           )}
         >

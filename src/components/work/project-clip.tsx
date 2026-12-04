@@ -15,7 +15,7 @@ export function ProjectClip({
   const { src: posterSrc } = getImageProps({
     src: poster,
     alt: "",
-    // The clip's 768px column: at 2x that's the 1920w size, not the 3840w maximum.
+    // Covers the 672px reading column: at 2x that's the 1920w size, not the 3840w maximum.
     width: 768,
     height: 432,
   }).props;
