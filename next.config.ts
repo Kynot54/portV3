@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
     ];
   },
   partialPrefetching: true,
+  // The admin compares this deployment's post files with main's (live status).
+  outputFileTracingIncludes: {
+    "/admin": ["./content/blog/*.mdx"],
+    "/admin/**": ["./content/blog/*.mdx"],
+  },
   turbopack: {
     rules: {
       "*.css": {

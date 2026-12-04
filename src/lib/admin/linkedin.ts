@@ -6,7 +6,9 @@ export const LINKEDIN_VERSION = "202607";
 export type LinkedInCredentials = { accessToken: string; personUrn: string };
 export type Article = { url: string; title: string; description: string };
 
-const POSTS = "https://api.linkedin.com/rest/posts";
+// A local stub in tests; ignored in production.
+const POSTS = () =>
+  `${(process.env.VERCEL_ENV !== "production" && process.env.ADMIN_LINKEDIN_API) || "https://api.linkedin.com"}/rest/posts`;
 
 /** LinkedIn's "little text" format treats these characters as markup. */
 export function escapeCommentary(text: string): string {
@@ -25,7 +27,7 @@ export async function postToLinkedIn(
   c: LinkedInCredentials,
   fetchFn: typeof fetch = fetch,
 ): Promise<ShareResult> {
-  const res = await fetchFn(POSTS, {
+  const res = await fetchFn(POSTS(), {
     method: "POST",
     headers: {
       authorization: `Bearer ${c.accessToken}`,

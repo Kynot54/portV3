@@ -1,4 +1,4 @@
-import { parsePostSource, ContentError } from "@/lib/content/load";
+import { parsePostSource, ContentError } from "@/lib/content/fields";
 import {
   slugify,
   serializePost,
@@ -56,4 +56,22 @@ test("X length counts every link as 23 characters", () => {
     xLength("Read it: https://kwhynott.dev/blog/a-very-long-slug-indeed"),
   ).toBe("Read it: ".length + 23);
   expect(xLength("😀")).toBe(2);
+});
+
+import { draftFromForm } from "@/lib/admin/post-file";
+
+test("draftFromForm trims fields, splits tags and treats an empty description as none", () => {
+  const fd = new FormData();
+  fd.set("title", "  A Title ");
+  fd.set("summary", "Sum.");
+  fd.set("description", "   ");
+  fd.set("tags", "AI, engineering ,, ai");
+  fd.set("body", "Body\r\nline");
+  expect(draftFromForm(fd)).toEqual({
+    title: "A Title",
+    summary: "Sum.",
+    description: null,
+    tags: ["ai", "engineering"],
+    body: "Body\nline",
+  });
 });

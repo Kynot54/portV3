@@ -2,7 +2,18 @@ import type { Checks } from "./status";
 
 export const REPO = "Kynot54/portV3";
 const OWNER = REPO.split("/")[0];
-const API = "https://api.github.com";
+/**
+ * GitHub's API, or a local stub in tests. The override is ignored in
+ * production, so a stray variable can't redirect publishing.
+ */
+export function githubApi(
+  env: Record<string, string | undefined> = process.env,
+) {
+  return (
+    (env.VERCEL_ENV !== "production" && env.ADMIN_GITHUB_API) ||
+    "https://api.github.com"
+  );
+}
 
 type Fetch = typeof fetch;
 type PR = { number: number; html_url: string; node_id: string };
@@ -13,7 +24,7 @@ async function gh<T = { message?: string }>(
   fetchFn: Fetch,
   init: { method?: string; body?: unknown } = {},
 ): Promise<{ status: number; json: T }> {
-  const res = await fetchFn(`${API}${path}`, {
+  const res = await fetchFn(`${githubApi()}${path}`, {
     method: init.method ?? "GET",
     headers: {
       authorization: `Bearer ${token}`,
@@ -117,7 +128,7 @@ export async function publishPost(
       pr = made.json;
     }
 
-    const res = await fetchFn(`${API}/graphql`, {
+    const res = await fetchFn(`${githubApi()}/graphql`, {
       method: "POST",
       headers: {
         authorization: `Bearer ${token}`,
@@ -160,4 +171,81 @@ export async function checksFor(
   return runs.some((c) => bad.includes(c.conclusion ?? ""))
     ? "failed"
     : "passed";
+}
+
+/** The posts on main, with their blob hashes. */
+export async function blogOnMain(
+  token: string,
+  fetchFn: Fetch = fetch,
+): Promise<{ slug: string; sha: string }[]> {
+  const r = await gh<{ name: string; sha: string; type: string }[]>(
+    `/repos/${REPO}/contents/content/blog?ref=main`,
+    token,
+    fetchFn,
+  );
+  if (r.status === 404) return [];
+  if (r.status !== 200) fail("listing posts", r);
+  return r.json
+    .filter((f) => f.type === "file" && f.name.endsWith(".mdx"))
+    .map((f) => ({ slug: f.name.slice(0, -4), sha: f.sha }));
+}
+
+export type PostPr = {
+  number: number;
+  url: string;
+  open: boolean;
+  merged: boolean;
+  headSha: string;
+};
+
+/** The newest post/<slug> PR for each slug (open or closed). */
+export async function latestPostPrs(
+  token: string,
+  fetchFn: Fetch = fetch,
+): Promise<Map<string, PostPr>> {
+  const r = await gh<
+    {
+      number: number;
+      html_url: string;
+      state: string;
+      merged_at: string | null;
+      head: { ref: string; sha: string };
+    }[]
+  >(
+    `/repos/${REPO}/pulls?state=all&sort=created&direction=desc&per_page=50`,
+    token,
+    fetchFn,
+  );
+  if (r.status !== 200) fail("listing PRs", r);
+  const out = new Map<string, PostPr>();
+  for (const p of r.json) {
+    if (!p.head.ref.startsWith("post/")) continue;
+    const slug = p.head.ref.slice(5);
+    if (out.has(slug)) continue;
+    out.set(slug, {
+      number: p.number,
+      url: p.html_url,
+      open: p.state === "open",
+      merged: !!p.merged_at,
+      headSha: p.head.sha,
+    });
+  }
+  return out;
+}
+
+/** A post's MDX source at a ref, or null when it isn't there. */
+export async function readPostSource(
+  slug: string,
+  ref: string,
+  token: string,
+  fetchFn: Fetch = fetch,
+): Promise<string | null> {
+  const r = await gh<{ content?: string }>(
+    `/repos/${REPO}/contents/content/blog/${slug}.mdx?ref=${encodeURIComponent(ref)}`,
+    token,
+    fetchFn,
+  );
+  if (r.status === 404) return null;
+  if (r.status !== 200 || !r.json.content) fail("reading the post", r);
+  return Buffer.from(r.json.content!, "base64").toString("utf8");
 }

@@ -10,7 +10,9 @@ export type XCredentials = {
 export type ShareResult =
   { ok: true; url: string } | { ok: false; error: string };
 
-const TWEETS = "https://api.x.com/2/tweets";
+// A local stub in tests; ignored in production.
+const TWEETS = () =>
+  `${(process.env.VERCEL_ENV !== "production" && process.env.ADMIN_X_API) || "https://api.x.com"}/2/tweets`;
 
 /** RFC 3986 percent-encoding, as OAuth 1.0a requires. */
 const enc = (s: string) =>
@@ -77,10 +79,10 @@ export async function postToX(
   c: XCredentials,
   fetchFn: typeof fetch = fetch,
 ): Promise<ShareResult> {
-  const res = await fetchFn(TWEETS, {
+  const res = await fetchFn(TWEETS(), {
     method: "POST",
     headers: {
-      authorization: oauthHeader("POST", TWEETS, c),
+      authorization: oauthHeader("POST", TWEETS(), c),
       "content-type": "application/json",
     },
     body: JSON.stringify({ text }),

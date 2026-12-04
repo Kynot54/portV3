@@ -1,5 +1,8 @@
 import matter from "gray-matter";
 
+export { slugify } from "./slug";
+export { xLength } from "./x-length";
+
 /** What the editor submits. The date is set on publish. */
 export type PostDraft = {
   title: string;
@@ -9,16 +12,6 @@ export type PostDraft = {
   tags: string[];
   body: string;
 };
-
-/** A loader-valid slug from a title: lowercase ASCII letters, digits, hyphens. */
-export function slugify(title: string): string {
-  return title
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 /** The MDX file for a post: YAML frontmatter, then the body. */
 export function serializePost(draft: PostDraft, date: string): string {
@@ -32,23 +25,21 @@ export function serializePost(draft: PostDraft, date: string): string {
   return matter.stringify(`\n${draft.body.trim()}\n`, data);
 }
 
-const URL_RE = /https?:\/\/\S+/g;
-
-/**
- * X's weighted length: every link counts 23, and characters outside X's
- * light ranges (most CJK and emoji) count 2.
- */
-export function xLength(text: string): number {
-  const links = text.match(URL_RE) ?? [];
-  let n = links.length * 23;
-  for (const ch of text.replace(URL_RE, "")) {
-    const c = ch.codePointAt(0)!;
-    const light =
-      c <= 4351 ||
-      (c >= 8192 && c <= 8205) ||
-      (c >= 8208 && c <= 8223) ||
-      (c >= 8242 && c <= 8247);
-    n += light ? 1 : 2;
-  }
-  return n;
+/** The editor's form, trimmed; tags lowercased and de-duplicated. */
+export function draftFromForm(fd: FormData): PostDraft {
+  const s = (k: string) => String(fd.get(k) ?? "").trim();
+  return {
+    title: s("title"),
+    summary: s("summary"),
+    description: s("description") || null,
+    tags: [
+      ...new Set(
+        s("tags")
+          .split(",")
+          .map((t) => t.trim().toLowerCase())
+          .filter(Boolean),
+      ),
+    ],
+    body: String(fd.get("body") ?? "").replace(/\r\n/g, "\n"),
+  };
 }
