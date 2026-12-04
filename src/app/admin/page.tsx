@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Missing } from "@/components/admin/missing";
+import { TokenNotes } from "@/components/admin/token-notes";
+import { tokenReminders } from "@/lib/admin/token-expiry";
 import { adminConfig } from "@/lib/admin/config";
 import { loadAdminRows } from "@/lib/admin/posts";
 import { requireAdmin } from "@/lib/admin/session";
@@ -44,15 +46,18 @@ async function PostList({
   await requireAdmin();
   const { published } = await searchParams;
   const cfg = adminConfig().publish;
+  const reminders = <TokenNotes reminders={tokenReminders()} />;
   if (!cfg.ok)
     return (
       <div className="mt-8">
+        {reminders}
         <Missing what="Publishing" vars={cfg.missing} />
       </div>
     );
   const rows = await loadAdminRows(cfg.value.token);
   return (
     <>
+      {reminders}
       {published && (
         <p role="status" className="mt-6 text-sm">
           Published <code>{published}</code>. It goes live once checks pass and

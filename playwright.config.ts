@@ -49,6 +49,8 @@ export default defineConfig({
         ANTHROPIC_BASE_URL: "http://localhost:3199/anthropic",
         LINKEDIN_ACCESS_TOKEN: "test",
         LINKEDIN_PERSON_URN: "urn:li:person:test",
+        // Long past, so the expired-token note always shows (admin.spec).
+        LINKEDIN_TOKEN_EXPIRES: "2020-01-01",
         ADMIN_LINKEDIN_API: "http://localhost:3199/li",
         X_API_KEY: "test",
         X_API_SECRET: "test",

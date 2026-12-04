@@ -162,6 +162,19 @@ test.describe("signed in", () => {
     await expect(li.getByRole("status")).toContainText("Posted to LinkedIn.");
   });
 
+  test("an expired LinkedIn token is flagged on the list and on Share", async ({
+    page,
+  }) => {
+    const text =
+      "Your LinkedIn token expired on 2020-01-01. Make a new one, then update LINKEDIN_ACCESS_TOKEN and LINKEDIN_TOKEN_EXPIRES in Vercel.";
+    for (const path of ["/admin", `/admin/share?slug=${LIVE}`]) {
+      await page.goto(path);
+      await expect(
+        page.getByRole("note").filter({ hasText: "expired on" }),
+      ).toHaveText(text);
+    }
+  });
+
   test("nothing is shared by default", async ({ page }) => {
     await page.goto(`/admin/share?slug=${LIVE}`);
     for (const name of ["Share on LinkedIn", "Share on X"])
