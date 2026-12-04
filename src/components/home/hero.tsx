@@ -43,23 +43,25 @@ export function Hero() {
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        {/* The nav's Contact pill is the one bright element on this screen,
+            so the hero's solid primary is the work (critique F14). */}
         <Link
-          href="/contact"
+          href="#work"
           className={cn(
             buttonVariants({ variant: "solid" }),
             "h-11 px-5 text-sm",
           )}
         >
-          Get in touch →
+          See my work
         </Link>
         <Link
-          href="#work"
+          href="/contact"
           className={cn(
             buttonVariants({ variant: "outline" }),
             "h-11 px-5 text-sm",
           )}
         >
-          See my work
+          Get in touch →
         </Link>
       </div>
 

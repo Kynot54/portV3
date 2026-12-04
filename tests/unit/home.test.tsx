@@ -28,15 +28,18 @@ test("hero: label, h1, lead, proof line verbatim", () => {
   expect(screen.getByText(byFullText(PROOF))).toBeInTheDocument();
 });
 
-test("hero CTAs: neutral solid Get in touch → /contact, outline See my work → #work; no accent", () => {
+test("hero CTAs: neutral solid See my work → #work, outline Get in touch → /contact; no accent", () => {
+  // Only the nav Contact pill is bright on the first screen (critique F14).
   render(<Hero />);
-  const primary = screen.getByRole("link", { name: "Get in touch →" });
-  expect(primary).toHaveAttribute("href", "/contact");
+  const primary = screen.getByRole("link", { name: "See my work" });
+  expect(primary).toHaveAttribute("href", "#work");
   expect(primary.className).toContain("bg-foreground");
   expect(primary.className).not.toMatch(/bg-primary|accent-glow/);
-  const secondary = screen.getByRole("link", { name: "See my work" });
-  expect(secondary).toHaveAttribute("href", "#work");
-  expect(secondary.className).not.toMatch(/bg-primary|text-keyword/);
+  const secondary = screen.getByRole("link", { name: "Get in touch →" });
+  expect(secondary).toHaveAttribute("href", "/contact");
+  expect(secondary.className).not.toMatch(
+    /bg-foreground|bg-primary|text-keyword/,
+  );
 });
 
 test("visual is decorative: aria-hidden, nothing focusable, sits after the proof line", () => {
