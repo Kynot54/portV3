@@ -108,9 +108,10 @@ test("SelectedWork renders one linked card per entry with label, title, summary"
   expect(
     screen.getByRole("heading", { level: 2, name: "Selected Work" }),
   ).toBeInTheDocument();
-  const cards = within(screen.getByRole("list")).getAllByRole("link");
-  expect(cards).toHaveLength(3);
-  cards.forEach((c, i) => expect(c).toHaveAttribute("href", `/work/e${i + 1}`));
+  const links = within(screen.getByRole("list")).getAllByRole("link");
+  expect(links).toHaveLength(3);
+  links.forEach((c, i) => expect(c).toHaveAttribute("href", `/work/e${i + 1}`));
+  const cards = links.map((l) => l.closest("[data-card]")!);
   expect(cards[0]).toHaveTextContent("AI · 2025–26");
   expect(cards[0]).toHaveTextContent("Working Entrepreneurs");
   expect(cards[1]).toHaveTextContent(FIXTURE_THREE[1].summary);

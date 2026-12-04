@@ -31,7 +31,7 @@ export function CardMedia({
 
   useEffect(() => {
     const v = video.current;
-    const card = box.current?.closest("a");
+    const card = box.current?.closest<HTMLElement>("[data-card], a");
     if (!hasClip || !v || !card) return;
     const pointer = window.matchMedia(CAN_HOVER);
     const reduced = window.matchMedia(REDUCED);

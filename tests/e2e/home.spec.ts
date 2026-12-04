@@ -304,3 +304,17 @@ test("proof line fits its box at 320px (no overflow into the gutter)", async ({
   expect(r.overflow).toBe(false);
   expect(r.maxRight).toBeLessThanOrEqual(r.right + 0.5);
 });
+
+test("a whole project card is clickable, and its link is named by the title", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const link = page.locator("#work li a").first();
+  await expect(link).toHaveAccessibleName("Working Entrepreneurs");
+  // Click near the card's bottom-left corner, away from the title: the
+  // stretched link covers the whole card.
+  const card = page.locator("#work li").first();
+  const box = (await card.boundingBox())!;
+  await card.click({ position: { x: 16, y: box.height - 16 } });
+  await expect(page).toHaveURL(/\/work\/working-entrepreneurs$/);
+});

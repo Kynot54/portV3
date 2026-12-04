@@ -32,9 +32,11 @@ export function WorkCard({
   const Title = headingLevel === 2 ? "h2" : "h3";
   const { lead, result } = splitSummary(entry.summary);
   return (
-    <Link
-      href={`/work/${entry.slug}`}
-      className="group flex h-full flex-col gap-3 rounded-xl border p-5 transition-colors hover:border-foreground/50 focus-visible:border-foreground/50"
+    // The title is the link, stretched over the card, so its accessible name
+    // is the title alone instead of every word on the card.
+    <div
+      data-card
+      className="group relative flex h-full flex-col gap-3 rounded-xl border p-5 transition-colors hover:border-foreground/50 has-[a:focus-visible]:border-foreground/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring has-[a:focus-visible]:outline-solid"
     >
       {entry.media && (
         <CardMedia media={entry.media} sizes={SIZES[headingLevel]} />
@@ -51,12 +53,17 @@ export function WorkCard({
       )}
       <span className="flex items-start justify-between gap-3">
         <Title className="text-h3 font-semibold tracking-tight">
-          {entry.title}
+          <Link
+            href={`/work/${entry.slug}`}
+            className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none"
+          >
+            {entry.title}
+          </Link>
         </Title>
         <ArrowRight
           data-card-arrow
           aria-hidden="true"
-          className="mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-hover:text-foreground group-focus-visible:text-foreground motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+          className="mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-out group-hover:text-foreground group-has-[a:focus-visible]:text-foreground motion-safe:group-hover:translate-x-0.5 motion-safe:group-has-[a:focus-visible]:translate-x-0.5"
         />
       </span>
       <span className="text-body-sm text-pretty">
@@ -68,6 +75,6 @@ export function WorkCard({
           </>
         )}
       </span>
-    </Link>
+    </div>
   );
 }
