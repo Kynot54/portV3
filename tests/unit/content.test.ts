@@ -173,7 +173,7 @@ test("real featured work matches the approved cards", async () => {
  * text; any quantity left (a digit or a number word) is unmapped and fails.
  */
 const CLAIMS: [copyFragment: string, resumePhrases: string[]][] = [
-  ["AI pipelines for 50+ clients", ["over 50 clients"]],
+  ["Taught ML to 40+ students", ["40+ students"]],
   [
     "I built AI pipelines for 50+ clients. Manual review dropped 50%.",
     ["over 50 clients", "manual review down by 50%"],
