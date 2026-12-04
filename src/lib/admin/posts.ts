@@ -53,6 +53,8 @@ export function buildRows(s: {
 
 /** This deployment's copy of a post, as committed (null when absent). */
 export async function deployedSource(slug: string): Promise<string | null> {
+  // A slug from the client must never become a path outside content/blog.
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
   try {
     return await readFile(
       join(process.cwd(), "content", "blog", `${slug}.mdx`),

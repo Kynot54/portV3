@@ -30,3 +30,10 @@ test("rows merge main, PRs and this deployment, newest PR state first", () => {
     { slug: "live-one", title: "Live One", status: "live", prUrl: null },
   ]);
 });
+
+import { deployedSource } from "@/lib/admin/posts";
+
+test("deployedSource refuses anything but a plain slug", async () => {
+  expect(await deployedSource("../work/working-entrepreneurs")).toBeNull();
+  expect(await deployedSource("why-systems-and-cybersecurity")).toMatch(/^---/);
+});

@@ -93,6 +93,7 @@ export async function publishAction(
 
 /** The live post this deployment serves, or null if it isn't live yet. */
 async function livePost(slug: string) {
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const cfg = adminConfig().publish;
   if (!cfg.ok) return null;
   const [mine, main] = await Promise.all([
