@@ -24,10 +24,10 @@ test("a token 7 days or less from expiry gets a 'soon' reminder with days left",
 
 test("the expiry day itself is still 'soon' (0 days left); the day after is 'expired'", () => {
   expect(
-    tokenReminders({ GITHUB_CONTENT_TOKEN_EXPIRES: "2026-12-03" }, today)[0],
-  ).toMatchObject({ token: "GitHub publishing", daysLeft: 0, state: "soon" });
+    tokenReminders({ LINKEDIN_TOKEN_EXPIRES: "2026-12-03" }, today)[0],
+  ).toMatchObject({ token: "LinkedIn", daysLeft: 0, state: "soon" });
   expect(
-    tokenReminders({ GITHUB_CONTENT_TOKEN_EXPIRES: "2026-12-02" }, today)[0],
+    tokenReminders({ LINKEDIN_TOKEN_EXPIRES: "2026-12-02" }, today)[0],
   ).toMatchObject({ daysLeft: -1, state: "expired" });
 });
 
@@ -46,13 +46,8 @@ test("unset dates give no reminder; a malformed date is reported, not ignored", 
   ]);
 });
 
-test("both tokens are checked, the most urgent first", () => {
-  const r = tokenReminders(
-    {
-      LINKEDIN_TOKEN_EXPIRES: "2026-12-08",
-      GITHUB_CONTENT_TOKEN_EXPIRES: "2026-12-01",
-    },
-    today,
-  );
-  expect(r.map((x) => x.token)).toEqual(["GitHub publishing", "LinkedIn"]);
+test("GitHub publishing no longer expires: a leftover GITHUB_CONTENT_TOKEN_EXPIRES is ignored", () => {
+  expect(
+    tokenReminders({ GITHUB_CONTENT_TOKEN_EXPIRES: "2020-01-01" }, today),
+  ).toEqual([]);
 });

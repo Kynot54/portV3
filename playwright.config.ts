@@ -1,9 +1,15 @@
+import { generateKeyPairSync } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
 /** Signs the e2e admin session cookie (tests/e2e/admin.spec.ts). Test-only. */
 export const ADMIN_TEST_SECRET =
   "e2e-only-secret-not-used-anywhere-else-0123456789";
+
+/** A throwaway GitHub App key for e2e; the stub accepts any signed JWT. */
+const ADMIN_TEST_APP_KEY = generateKeyPairSync("rsa", { modulusLength: 2048 })
+  .privateKey.export({ type: "pkcs1", format: "pem" })
+  .toString();
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -43,7 +49,9 @@ export default defineConfig({
         AUTH_GITHUB_ID: "test",
         AUTH_GITHUB_SECRET: "test",
         ADMIN_GITHUB_LOGIN: "test-admin",
-        GITHUB_CONTENT_TOKEN: "test",
+        GITHUB_APP_ID: "1",
+        GITHUB_APP_INSTALLATION_ID: "1",
+        GITHUB_APP_PRIVATE_KEY: ADMIN_TEST_APP_KEY,
         ADMIN_GITHUB_API: "http://localhost:3199/gh",
         ANTHROPIC_API_KEY: "test",
         ANTHROPIC_BASE_URL: "http://localhost:3199/anthropic",

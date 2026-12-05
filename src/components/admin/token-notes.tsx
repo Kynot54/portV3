@@ -3,7 +3,6 @@ import type { TokenReminder } from "@/lib/admin/token-expiry";
 /** The token variable each expiry date belongs to. */
 const TOKEN_VAR: Record<string, string> = {
   LINKEDIN_TOKEN_EXPIRES: "LINKEDIN_ACCESS_TOKEN",
-  GITHUB_CONTENT_TOKEN_EXPIRES: "GITHUB_CONTENT_TOKEN",
 };
 
 const when = (r: TokenReminder) =>

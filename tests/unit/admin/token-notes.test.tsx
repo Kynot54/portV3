@@ -15,8 +15,8 @@ test("says how many days are left, which variables to update, and nothing when a
           state: "soon",
         },
         {
-          token: "GitHub publishing",
-          variable: "GITHUB_CONTENT_TOKEN_EXPIRES",
+          token: "LinkedIn",
+          variable: "LINKEDIN_TOKEN_EXPIRES",
           expires: "2026-12-01",
           daysLeft: -2,
           state: "expired",
@@ -29,7 +29,7 @@ test("says how many days are left, which variables to update, and nothing when a
     "Your LinkedIn token expires in 3 days (2026-12-06). Make a new one, then update LINKEDIN_ACCESS_TOKEN and LINKEDIN_TOKEN_EXPIRES in Vercel.",
   );
   expect(notes[1]).toHaveTextContent(
-    "Your GitHub publishing token expired on 2026-12-01. Make a new one, then update GITHUB_CONTENT_TOKEN and GITHUB_CONTENT_TOKEN_EXPIRES in Vercel.",
+    "Your LinkedIn token expired on 2026-12-01. Make a new one, then update LINKEDIN_ACCESS_TOKEN and LINKEDIN_TOKEN_EXPIRES in Vercel.",
   );
 });
 
@@ -45,8 +45,8 @@ test("today, tomorrow and an unreadable date read naturally", () => {
           state: "soon",
         },
         {
-          token: "GitHub publishing",
-          variable: "GITHUB_CONTENT_TOKEN_EXPIRES",
+          token: "LinkedIn",
+          variable: "LINKEDIN_TOKEN_EXPIRES",
           expires: "2026-12-04",
           daysLeft: 1,
           state: "soon",
@@ -66,7 +66,7 @@ test("today, tomorrow and an unreadable date read naturally", () => {
     "Your LinkedIn token expires today (2026-12-03).",
   );
   expect(b).toHaveTextContent(
-    "Your GitHub publishing token expires tomorrow (2026-12-04).",
+    "Your LinkedIn token expires tomorrow (2026-12-04).",
   );
   expect(c).toHaveTextContent(
     "LINKEDIN_TOKEN_EXPIRES is “12/10/2026”, which isn't a date. Use YYYY-MM-DD, such as 2027-02-01.",

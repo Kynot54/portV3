@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Missing } from "@/components/admin/missing";
 import { TokenNotes } from "@/components/admin/token-notes";
 import { tokenReminders } from "@/lib/admin/token-expiry";
+import { installationToken } from "@/lib/admin/github-app";
 import { adminConfig } from "@/lib/admin/config";
 import { loadAdminRows } from "@/lib/admin/posts";
 import { requireAdmin } from "@/lib/admin/session";
@@ -54,7 +55,7 @@ async function PostList({
         <Missing what="Publishing" vars={cfg.missing} />
       </div>
     );
-  const rows = await loadAdminRows(cfg.value.token);
+  const rows = await loadAdminRows(await installationToken(cfg.value));
   return (
     <>
       {reminders}

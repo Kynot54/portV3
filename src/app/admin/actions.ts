@@ -8,6 +8,7 @@ import { renderMdx } from "@/lib/mdx";
 import { siteConfig } from "@/lib/site";
 import { adminConfig } from "@/lib/admin/config";
 import { publishPost, readPostSource } from "@/lib/admin/github";
+import { installationToken } from "@/lib/admin/github-app";
 import { postToLinkedIn } from "@/lib/admin/linkedin";
 import { postToX, type ShareResult } from "@/lib/admin/x";
 import { deployedSource } from "@/lib/admin/posts";
@@ -70,23 +71,23 @@ export async function publishAction(
   const date = editing ? String(fd.get("date")) : today();
   if (!slug) return { error: "Add a title (or a slug) first." };
   const source = serializePost(draft, date);
+  let token: string;
+  try {
+    token = await installationToken(cfg.value);
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
   try {
     parsePostSource(slug, source);
   } catch (e) {
     if (e instanceof ContentError) return { error: e.message };
     throw e;
   }
-  if (
-    !editing &&
-    (await readPostSource(slug, "main", cfg.value.token)) !== null
-  )
+  if (!editing && (await readPostSource(slug, "main", token)) !== null)
     return {
       error: `A post called ${slug} already exists. Change the slug, or edit that post.`,
     };
-  const r = await publishPost(
-    { slug, title: draft.title, source },
-    cfg.value.token,
-  );
+  const r = await publishPost({ slug, title: draft.title, source }, token);
   if (!r.ok) return { error: r.error };
   redirect(`/admin?published=${slug}`);
 }
@@ -98,7 +99,7 @@ async function livePost(slug: string) {
   if (!cfg.ok) return null;
   const [mine, main] = await Promise.all([
     deployedSource(slug),
-    readPostSource(slug, "main", cfg.value.token),
+    readPostSource(slug, "main", await installationToken(cfg.value)),
   ]);
   if (mine === null || main === null || blobSha(mine) !== blobSha(main))
     return null;

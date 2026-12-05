@@ -1,3 +1,5 @@
+import { createPrivateKey } from "node:crypto";
+import type { GitHubAppCredentials } from "./github-app";
 import type { LinkedInCredentials } from "./linkedin";
 import type { XCredentials } from "./x";
 
@@ -18,6 +20,18 @@ function need<K extends string>(
       string
     >,
   };
+}
+
+/** Vercel keeps a pasted .pem's line breaks; a key pasted as one line with \n escapes is restored. */
+const pemLines = (key: string) => key.replace(/\\n/g, "\n");
+
+function readableKey(key: string) {
+  try {
+    createPrivateKey(key);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function map<A, B>(f: Feature<A>, fn: (a: A) => Feature<B>): Feature<B> {
@@ -42,10 +56,34 @@ export function adminConfig(env: Env = process.env) {
         value: { adminLogin: v.ADMIN_GITHUB_LOGIN },
       }),
     ),
-    publish: map(need(env, ["GITHUB_CONTENT_TOKEN"]), (v) => ({
-      ok: true as const,
-      value: { token: v.GITHUB_CONTENT_TOKEN },
-    })),
+    publish: map(
+      need(env, [
+        "GITHUB_APP_ID",
+        "GITHUB_APP_INSTALLATION_ID",
+        "GITHUB_APP_PRIVATE_KEY",
+      ]),
+      (v): Feature<GitHubAppCredentials> => {
+        const privateKey = pemLines(v.GITHUB_APP_PRIVATE_KEY);
+        const bad = [
+          !/^\d+$/.test(v.GITHUB_APP_ID) &&
+            "GITHUB_APP_ID (must be the App ID, a number; not the Client ID)",
+          !/^\d+$/.test(v.GITHUB_APP_INSTALLATION_ID) &&
+            "GITHUB_APP_INSTALLATION_ID (must be a number)",
+          !readableKey(privateKey) &&
+            "GITHUB_APP_PRIVATE_KEY (must be the whole .pem file)",
+        ].filter((x): x is string => !!x);
+        return bad.length
+          ? { ok: false, missing: bad }
+          : {
+              ok: true,
+              value: {
+                appId: v.GITHUB_APP_ID,
+                installationId: v.GITHUB_APP_INSTALLATION_ID,
+                privateKey,
+              },
+            };
+      },
+    ),
     teaser: map(need(env, ["ANTHROPIC_API_KEY"]), (v) => ({
       ok: true as const,
       value: { apiKey: v.ANTHROPIC_API_KEY },

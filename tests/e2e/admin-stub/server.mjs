@@ -33,6 +33,15 @@ createServer(async (req, res) => {
 
   if (m === "GET" && url.pathname === "/health")
     return json(res, 200, { ok: true });
+  // The GitHub App's token exchange: any app JWT gets a one-hour token.
+  if (
+    m === "POST" &&
+    /^\/gh\/app\/installations\/\d+\/access_tokens$/.test(url.pathname)
+  )
+    return json(res, 201, {
+      token: "test",
+      expires_at: new Date(Date.now() + 3_600_000).toISOString(),
+    });
 
   // GitHub
   if (m === "GET" && path === `${REPO}/contents/content/blog?ref=main`)
