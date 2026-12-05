@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Missing } from "@/components/admin/missing";
 import { TokenNotes } from "@/components/admin/token-notes";
 import { tokenReminders } from "@/lib/admin/token-expiry";
+import { installationToken } from "@/lib/admin/github-app";
 import { SharePanel, type PlatformState } from "@/components/admin/share-panel";
 import { parsePostSource } from "@/lib/content/fields";
 import { adminConfig, type Feature } from "@/lib/admin/config";
@@ -56,7 +57,7 @@ async function Share({
     );
   const [mine, main] = await Promise.all([
     deployedSource(slug),
-    readPostSource(slug, "main", cfg.publish.value.token),
+    readPostSource(slug, "main", await installationToken(cfg.publish.value)),
   ]);
   if (main === null) notFound();
   const url = `${siteConfig.url}/blog/${slug}`;

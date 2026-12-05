@@ -8,10 +8,12 @@ export type TokenReminder = {
   state: "soon" | "expired" | "invalid";
 };
 
-/** Tokens that expire, and the variable holding each one's expiry date. */
+/**
+ * Tokens that expire, and the variable holding each one's expiry date.
+ * GitHub publishing isn't here: the GitHub App mints its own short-lived tokens.
+ */
 const TOKENS = [
   { token: "LinkedIn", variable: "LINKEDIN_TOKEN_EXPIRES" },
-  { token: "GitHub publishing", variable: "GITHUB_CONTENT_TOKEN_EXPIRES" },
 ] as const;
 
 /** Warn this many days ahead, so there's time to make a new token. */

@@ -8,6 +8,7 @@ import { adminConfig } from "@/lib/admin/config";
 import { latestPostPrs, readPostSource } from "@/lib/admin/github";
 import { requireAdmin } from "@/lib/admin/session";
 import { siteConfig } from "@/lib/site";
+import { installationToken } from "@/lib/admin/github-app";
 
 export default function EditPostPage({
   searchParams,
@@ -47,10 +48,11 @@ async function EditEditor({
         <Missing what="Publishing" vars={cfg.missing} />
       </div>
     );
+  const token = await installationToken(cfg.value);
   // An open PR holds the newest version; otherwise main.
-  const pr = (await latestPostPrs(cfg.value.token)).get(slug);
+  const pr = (await latestPostPrs(token)).get(slug);
   const ref = pr?.open ? `post/${slug}` : "main";
-  const source = await readPostSource(slug, ref, cfg.value.token);
+  const source = await readPostSource(slug, ref, token);
   if (source === null) notFound();
   const post = parsePostSource(slug, source);
   return (
