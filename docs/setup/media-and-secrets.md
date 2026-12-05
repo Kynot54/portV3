@@ -22,12 +22,12 @@ The site converts the images to WebP/AVIF and resizes them for each screen by it
 
 ### Notes for each project
 
-| Project | Folder | Notes |
-|---|---|---|
-| Working Entrepreneurs | `working-entrepreneurs` | Hide client names, figures and documents. Mock or blurred data works. |
-| C.O.N.T.R.O.L. BH | `control-bh` | Check that the nonprofit is fine with its screens being public. |
-| Ulti-Health | `ulti-health` | Phone app: put one or two phone screens on a 1920 × 1080 canvas with a plain, neutral background. This applies to the images and the clip. |
-| AI Mind Companion | `ai-mind-companion` | Phone app: same as Ulti-Health. |
+| Project               | Folder                  | Notes                                                                                                                                      |
+| --------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Working Entrepreneurs | `working-entrepreneurs` | Hide client names, figures and documents. Mock or blurred data works.                                                                      |
+| C.O.N.T.R.O.L. BH     | `control-bh`            | Check that the nonprofit is fine with its screens being public.                                                                            |
+| Ulti-Health           | `ulti-health`           | Phone app: put one or two phone screens on a 1920 × 1080 canvas with a plain, neutral background. This applies to the images and the clip. |
+| AI Mind Companion     | `ai-mind-companion`     | Phone app: same as Ulti-Health.                                                                                                            |
 
 ### How to hand them over
 
@@ -61,11 +61,11 @@ The contact form's variables (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `TURNSTILE_S
 
 You don't have to set up every group at once. Each group switches on its own feature, and the admin page lists any names that are still missing.
 
-| Group | What it switches on | Needed? |
-|---|---|---|
-| A | Admin sign-in | Required for everything else |
-| B | Publishing posts | Needed to publish. **Waits on one code PR** (see B) |
-| C, D, E | AI teasers, LinkedIn, X | Optional extras |
+| Group   | What it switches on     | Needed?                                             |
+| ------- | ----------------------- | --------------------------------------------------- |
+| A       | Admin sign-in           | Required for everything else                        |
+| B       | Publishing posts        | Needed to publish. **Waits on one code PR** (see B) |
+| C, D, E | AI teasers, LinkedIn, X | Optional extras                                     |
 
 ### One GitHub App for A and B
 
@@ -86,6 +86,7 @@ Groups A and B both use a single GitHub App. It handles your sign-in and the adm
    - **Metadata:** Read-only. GitHub adds this one automatically.
 
    Leave everything else, including all account permissions, at **No access**.
+
 4. **Where can this GitHub App be installed?** Choose **Only on this account**. Then click **Create GitHub App**.
 5. On the app's page, note the **App ID** and the **Client ID**.
 6. Click **Generate a new client secret** and copy it right away. GitHub shows it only once.
@@ -107,12 +108,12 @@ It needs nothing else.
 
 This works with the current code, so you can set it up now.
 
-| Name | Value |
-|---|---|
-| `AUTH_SECRET` | Run `openssl rand -base64 32` in a terminal and paste the output. |
-| `AUTH_GITHUB_ID` | The app's **Client ID** (step 5). Not the App ID. |
-| `AUTH_GITHUB_SECRET` | The client secret from step 6. |
-| `ADMIN_GITHUB_LOGIN` | `Kynot54` |
+| Name                 | Value                                                             |
+| -------------------- | ----------------------------------------------------------------- |
+| `AUTH_SECRET`        | Run `openssl rand -base64 32` in a terminal and paste the output. |
+| `AUTH_GITHUB_ID`     | The app's **Client ID** (step 5). Not the App ID.                 |
+| `AUTH_GITHUB_SECRET` | The client secret from step 6.                                    |
+| `ADMIN_GITHUB_LOGIN` | `Kynot54`                                                         |
 
 The first time you sign in, GitHub asks you to authorize the app. That's expected.
 
@@ -120,11 +121,11 @@ The first time you sign in, GitHub asks you to authorize the app. That's expecte
 
 **Wait for the PR first.** Publishing currently expects a personal access token. I'm opening a PR that makes it use the GitHub App instead. Add these variables after that PR merges. Until then, the admin lists publishing as not set up.
 
-| Name | Value |
-|---|---|
-| `GITHUB_APP_ID` | The **App ID** (step 5). It's a number. |
-| `GITHUB_APP_INSTALLATION_ID` | The **installation ID** (step 9). |
-| `GITHUB_APP_PRIVATE_KEY` | The whole contents of the `.pem` file, including the `-----BEGIN` and `-----END` lines. Vercel accepts the line breaks as they are. |
+| Name                         | Value                                                                                                                               |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `GITHUB_APP_ID`              | The **App ID** (step 5). It's a number.                                                                                             |
+| `GITHUB_APP_INSTALLATION_ID` | The **installation ID** (step 9).                                                                                                   |
+| `GITHUB_APP_PRIVATE_KEY`     | The whole contents of the `.pem` file, including the `-----BEGIN` and `-----END` lines. Vercel accepts the line breaks as they are. |
 
 **About the private key:**
 
@@ -136,29 +137,29 @@ The first time you sign in, GitHub asks you to authorize the app. That's expecte
 
 ### C. AI teasers (Claude writes the LinkedIn and X blurbs)
 
-| Name | Value / how to get it |
-|---|---|
+| Name                | Value / how to get it                                                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ANTHROPIC_API_KEY` | console.anthropic.com → **API Keys → Create Key**. Setting a monthly spend limit there is a good idea. The key is only used when you click Generate. |
 
 ### D. LinkedIn
 
 **Before you start:** create an app at developer.linkedin.com and add two products to it: **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**.
 
-| Name | Value / how to get it |
-|---|---|
-| `LINKEDIN_ACCESS_TOKEN` | In the app, open **OAuth 2.0 tools → Token generator**. Choose the scopes `w_member_social`, `openid` and `profile`, then generate the token. It lasts about 60 days. |
-| `LINKEDIN_PERSON_URN` | Must look like `urn:li:person:XXXX`. For `XXXX`, call `https://api.linkedin.com/v2/userinfo` with the token and copy the `sub` value. I can walk you through it. |
-| `LINKEDIN_TOKEN_EXPIRES` | Optional. The token's expiry date as `YYYY-MM-DD`. |
+| Name                     | Value / how to get it                                                                                                                                                 |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LINKEDIN_ACCESS_TOKEN`  | In the app, open **OAuth 2.0 tools → Token generator**. Choose the scopes `w_member_social`, `openid` and `profile`, then generate the token. It lasts about 60 days. |
+| `LINKEDIN_PERSON_URN`    | Must look like `urn:li:person:XXXX`. For `XXXX`, call `https://api.linkedin.com/v2/userinfo` with the token and copy the `sub` value. I can walk you through it.      |
+| `LINKEDIN_TOKEN_EXPIRES` | Optional. The token's expiry date as `YYYY-MM-DD`.                                                                                                                    |
 
 ### E. X
 
 **Before you start:** create an app at developer.x.com on the **pay-per-use** plan. A post with a link costs about $0.20. In the app's **User authentication settings**, set permissions to **Read and write** before you generate any tokens. Tokens made before that change can only read.
 
-| Name | Value / how to get it |
-|---|---|
-| `X_API_KEY` | The app's **Consumer key**. |
-| `X_API_SECRET` | The app's **Consumer secret**. |
-| `X_ACCESS_TOKEN` | Generate the **Access token**. |
+| Name              | Value / how to get it                                                    |
+| ----------------- | ------------------------------------------------------------------------ |
+| `X_API_KEY`       | The app's **Consumer key**.                                              |
+| `X_API_SECRET`    | The app's **Consumer secret**.                                           |
+| `X_ACCESS_TOKEN`  | Generate the **Access token**.                                           |
 | `X_ACCESS_SECRET` | The access token's secret. It's generated at the same time as the token. |
 
 ### Then redeploy
@@ -171,7 +172,7 @@ New variables only take effect in a new deployment. Go to Vercel → `portfolio`
 
 ## 3 and 4. What Happens Next
 
-| Step | What happens |
-|---|---|
-| 3 | After 1 and 2 are done, you start the second design review. |
-| 4 | Once any fixes from the review are merged, we do the first test post together. |
+| Step | What happens                                                                   |
+| ---- | ------------------------------------------------------------------------------ |
+| 3    | After 1 and 2 are done, you start the second design review.                    |
+| 4    | Once any fixes from the review are merged, we do the first test post together. |
