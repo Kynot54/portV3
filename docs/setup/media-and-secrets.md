@@ -166,7 +166,7 @@ The code for this merged in #31, so you can add these together with group A.
 
 New variables only take effect in a new deployment. Go to Vercel → `portfolio` → **Deployments** → the latest **Production** deployment → **⋯ → Redeploy**. This is a production deploy, so it's yours to run.
 
-**Check that it worked:** go to `kwhynott.dev/admin` and sign in with GitHub. The admin lists any features that are still missing variables.
+**Check that it worked:** go to `kwhynott.dev/admin/sign-in` and sign in with GitHub. (Signed out, `/admin` shows a 404 on purpose.) The admin lists any features that are still missing variables.
 
 ---
 
@@ -174,8 +174,9 @@ New variables only take effect in a new deployment. Go to Vercel → `portfolio`
 
 | Step | What happens                                                                                 |
 | ---- | -------------------------------------------------------------------------------------------- |
-| 1    | You confirm the secrets (section 2) by signing in at `kwhynott.dev/admin`.                   |
-| 2    | You send the media (section 1). This is your final step.                                     |
-| 3    | I run the second design review with the real media in place, and make the final adjustments. |
+| Done | You signed in at `kwhynott.dev/admin/sign-in` (2026-12-31). X isn't connected yet.           |
+| 1    | You send the media (section 1). This is your final build step.                               |
+| 2    | I run the second design review with the real media in place, and make the final adjustments. |
+| 3    | Final test: you draft your next post and publish it through the live admin.                  |
 
-We can publish the first test post together any time after step 1.
+You can connect X any time. Nothing else depends on it.
