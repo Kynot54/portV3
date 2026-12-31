@@ -1,5 +1,7 @@
 {
   "enabledPlugins": {
-    "document-skills@anthropic-agent-skills": true
+    "document-skills@anthropic-agent-skills": true,
+    "emil@emilkowalski": true,
+    "taste-skill@taste-skill": true
   }
 }
