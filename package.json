@@ -50,6 +50,11 @@
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
+  "overrides": {
+    "@sentry/bundler-plugins": {
+      "glob": "^15.0.20"
+    }
+  },
   "engines": {
     "node": ">=24"
   }
