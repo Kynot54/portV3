@@ -1,6 +1,6 @@
 # Media and Secrets: What Kyle Needs to Provide
 
-Prepared 2026-12-04. Updated 2026-12-05: groups A and B now use one GitHub App instead of an OAuth App and a personal token. These are steps 1 and 2. After both are done, Kyle runs the second design review (step 3). After any fixes from it are merged, we run the first test post together (step 4).
+Prepared 2026-12-04. Updated 2026-12-05: groups A and B now use one GitHub App instead of an OAuth App and a personal token. Updated 2026-12-30: the publishing PR (#31) has merged, so group B can be set up now, and the media comes last. The order of work is at the end.
 
 ---
 
@@ -61,11 +61,11 @@ The contact form's variables (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `TURNSTILE_S
 
 You don't have to set up every group at once. Each group switches on its own feature, and the admin page lists any names that are still missing.
 
-| Group   | What it switches on     | Needed?                                             |
-| ------- | ----------------------- | --------------------------------------------------- |
-| A       | Admin sign-in           | Required for everything else                        |
-| B       | Publishing posts        | Needed to publish. **Waits on one code PR** (see B) |
-| C, D, E | AI teasers, LinkedIn, X | Optional extras                                     |
+| Group   | What it switches on     | Needed?                      |
+| ------- | ----------------------- | ---------------------------- |
+| A       | Admin sign-in           | Required for everything else |
+| B       | Publishing posts        | Needed to publish            |
+| C, D, E | AI teasers, LinkedIn, X | Optional extras              |
 
 ### One GitHub App for A and B
 
@@ -119,7 +119,7 @@ The first time you sign in, GitHub asks you to authorize the app. That's expecte
 
 ### B. Publishing posts
 
-**Wait for the PR first.** Publishing currently expects a personal access token. I'm opening a PR that makes it use the GitHub App instead. Add these variables after that PR merges. Until then, the admin lists publishing as not set up.
+The code for this merged in #31, so you can add these together with group A.
 
 | Name                         | Value                                                                                                                               |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -133,7 +133,7 @@ The first time you sign in, GitHub asks you to authorize the app. That's expecte
 - The admin uses it to get a new token that lasts one hour each time it publishes.
 - Once it's in Vercel, delete the `.pem` file or store it in your password manager. If it's ever lost or leaked, generate a new key on the app's page and delete the old one.
 
-**Don't add** `GITHUB_CONTENT_TOKEN` or `GITHUB_CONTENT_TOKEN_EXPIRES`. The App replaces them. If either is already in Vercel, delete it after the PR merges.
+**Don't add** `GITHUB_CONTENT_TOKEN` or `GITHUB_CONTENT_TOKEN_EXPIRES`. The App replaces them. If either is already in Vercel, delete it.
 
 ### C. AI teasers (Claude writes the LinkedIn and X blurbs)
 
@@ -170,9 +170,11 @@ New variables only take effect in a new deployment. Go to Vercel → `portfolio`
 
 ---
 
-## 3 and 4. What Happens Next
+## 3. Order of Work
 
-| Step | What happens                                                                   |
-| ---- | ------------------------------------------------------------------------------ |
-| 3    | After 1 and 2 are done, you start the second design review.                    |
-| 4    | Once any fixes from the review are merged, we do the first test post together. |
+| Step | What happens                                                   |
+| ---- | -------------------------------------------------------------- |
+| 1    | You add the secrets (section 2) and redeploy.                  |
+| 2    | You start the second design review, and I fix what it finds.   |
+| 3    | We publish the first test post together.                       |
+| 4    | You send the media (section 1). It's the final drop-in for V3. |

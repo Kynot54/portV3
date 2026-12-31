@@ -49,3 +49,13 @@ next-env.d.ts
 /.lighthouseci/
 /playwright-report/
 /test-results/
+/.playwright-mcp/
+# Impeccable (design review tool): installed per machine, with its own hooks
+/.impeccable/
+/.codex/
+/.agents/skills/impeccable/
+/.claude/skills/impeccable/
+/.claude/agents/impeccable-*.md
+/.github/skills/impeccable/
+/.github/agents/impeccable-*.agent.md
+/.github/hooks/impeccable.json

@@ -1,6 +1,6 @@
 # Checkpoint: resume here
 
-**Updated:** 2026-11-27 · **Branch:** `main` (Slice 8 and its fixes merged, PRs #16 and #17). V3 is live; Services is built and hidden. The only V3 step left is the real project media.
+**Updated:** 2026-12-30 · **Branch:** `main` (last feature merged: #31). V3 is live, and the admin and cross-posting code has merged. Services is built and hidden. The project media is the final drop-in.
 
 ## To resume
 
@@ -10,23 +10,29 @@ Open a session in `~/Projects/portV3` and say:
 
 ## Where we are
 
-- **Slices 1–8 are merged and live** (PRs #1, #3, #5, #7, #9, #10, #13, #16), along with their follow-ups (#12, #15, #17) and the first post (#8).
-- **Project media (Slice 8):** cards show a thumbnail and play a clip on hover or focus (mouse only, and never with reduced motion). Project pages show two images, plus a clip under "See It in Action" when there is one. Every real project still shows the "Preview coming soon" placeholder until Kyle adds files.
-- **Dependabot:** PR #6 (minor and patch updates) is open. Kyle merges it if CI is green. PR #2 was closed unmerged, and #4 was merged.
+- **Slices 1–10 are merged** (PRs #1, #3, #5, #7, #9, #10, #13, #16, #20, #21), along with their follow-ups.
+- **Slice 9 (design uplift, #20):** fixes from the Home critique. Later follow-ups: hero buttons (#22), card link names (#23), design rules with checks (#24), image priority (#26) and Kyle's headshot (#30).
+- **Slice 10 (admin and cross-posting, #21):** write and publish posts at `/admin`, then share them to LinkedIn, X and Medium. Publishing uses a GitHub App (#31). Each feature stays off until its Vercel variables are set.
+- **Projects:** four are on the site. O'Hagan Electrical was removed (#27). All four show the "Preview coming soon" placeholder until Kyle adds media.
+- **Open PRs on 2026-12-30:** #33 (`SECURITY.md`) and #34 (minimatch, which addresses two Dependabot alerts).
 
 ## Next steps, in order
 
-1. **Real media: the last V3 step.** Kyle adds each project's files to `public/images/work/<slug>/` (spec in the README: two images, plus an optional silent MP4 clip). Then I:
-   - check every file against the spec;
+1. **Admin secrets (Kyle).** Create the GitHub App, add groups A and B in Vercel, and redeploy. Groups C, D and E (Claude teasers, LinkedIn, X) are optional. Steps: `docs/setup/media-and-secrets.md`.
+2. **Second design review.** Kyle starts it, then I fix what it finds. The last critique (2026-12-03) scored Home 24/32; recheck its findings against the current site.
+3. **First test post,** together, once the secrets are in and the review fixes are merged.
+4. **Real media: the final drop-in (Kyle, 2026-12-30).** Kyle sends two images per project, plus an optional clip; raw recordings are fine. Then I:
+   - convert and check every file against the spec;
    - run all tests and Lighthouse, and check phone, tablet and desktop widths;
-   - open a follow-up PR with alt text and clip descriptions for his approval.
+   - open a PR with alt text and clip descriptions for his approval.
 
-   V3 is done when that PR merges. Revisit clip hosting if traffic surges (clips are served from Vercel).
+   V3 is done when that PR merges.
 
-2. **After V3 is done:** test Kyle's personal skills on fresh agents, with and without each one. They are `working-with-kyle`, `writing-copy-for-kyle` and `closing-work-for-kyle`, in `~/.claude/skills/`, and they apply to any project (Kyle, 2026-11-27). They are not in this repo.
-3. **V3.1 (Kyle, 2026-11-27):**
-   - **Launch Services:** set `SERVICES_ENABLED=true`, redeploy, then run PR #13's live checklist (Safari booking, both calendars in one visit, a test message arriving as "Services:").
-   - **Cross-posting** to LinkedIn, Medium and X. Posts are still added through manual PRs, with no admin.
+5. **Test Kyle's personal skills** on fresh agents, with and without each one, after the media PR merges. They are `working-with-kyle`, `writing-copy-for-kyle` and `closing-work-for-kyle`, in `~/.claude/skills/`, not in this repo.
+6. **Launch Services (V3.1):** set `SERVICES_ENABLED=true`, redeploy, then run PR #13's live checklist (Safari booking, both calendars in one visit, a test message arriving as "Services:").
+7. **LLM Twin (V3.2):** Kyle builds it himself. Site integration waits until he says it's ready.
+
+**Kyle's call, still open:** whether to add a résumé link. The site has none today.
 
 ## Live-site facts (2026-11-26)
 
@@ -42,6 +48,7 @@ Open a session in `~/Projects/portV3` and say:
 - **Slices 1–6** are merged and live, and Kyle confirmed the Slice 6 live checklist (2026-11-26).
 - **Slice 7 (Services)** is merged and hidden (`SERVICES_ENABLED=false` in Production). The real consultation event is verified.
 - **Slice 8 (media)** is merged, along with the deferred fixes (#17). On 2026-11-27, every definition-of-done item was checked with evidence: CI green, Lighthouse accessibility 100 on all 13 URLs, Kyle's manual keyboard pass on every page, and booking confirmed in real Safari.
+- **Slices 9 and 10** are merged. Not yet confirmed: whether the admin is set up and working on the live site (see step 1 above).
 
 ## Notes on the live site
 
