@@ -1,21 +1,23 @@
 # Security Policy
 
-## Supported Versions
-
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+This repo is the source for [kwhynott.dev](https://kwhynott.dev). There are no versioned releases: the live site runs the latest commit on `main`, and that is the only version I support.
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Please don't open a public issue or pull request for a security problem.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+[Report it privately on GitHub](https://github.com/Kynot54/portV3/security/advisories/new) instead. Include:
+
+- what the problem is and where it is (a URL, or a file and line)
+- the steps to reproduce it
+- what someone could do with it
+
+I maintain this site on my own, so I can't promise a response time. I'll reply in the private report, tell you whether I can confirm the problem, and let you know when a fix is live.
+
+## Testing Limits
+
+- Test against a local copy where you can. The README explains how to run one.
+- On the live site, don't run denial-of-service tests or automated scans, and don't send bulk messages through the contact form.
+- Don't access or change data that isn't yours.
+
+Problems in the services this site uses, such as Vercel, Cloudflare, Cal.com and Resend, should go to those companies.
