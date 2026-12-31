@@ -39,4 +39,6 @@ jobs:
           path: |
             playwright-report/
             .lighthouseci/
+          # .lighthouseci is a hidden folder; without this its reports are dropped
+          include-hidden-files: true
           if-no-files-found: ignore
