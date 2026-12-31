@@ -1,6 +1,6 @@
 # Checkpoint: resume here
 
-**Updated:** 2026-12-30 · **Branch:** `main` (last feature merged: #31). V3 is live, and the admin and cross-posting code has merged. Services is built and hidden. The project media is the final drop-in.
+**Updated:** 2026-12-31 · **Branch:** `main` (last feature merged: #31; security policy and checkpoint: #33, #35). V3 is live, and the admin and cross-posting code has merged. Services is built and hidden. What remains is the project media (Kyle), then the design review and final adjustments (me).
 
 ## To resume
 
@@ -14,21 +14,21 @@ Open a session in `~/Projects/portV3` and say:
 - **Slice 9 (design uplift, #20):** fixes from the Home critique. Later follow-ups: hero buttons (#22), card link names (#23), design rules with checks (#24), image priority (#26) and Kyle's headshot (#30).
 - **Slice 10 (admin and cross-posting, #21):** write and publish posts at `/admin`, then share them to LinkedIn, X and Medium. Publishing uses a GitHub App (#31). Each feature stays off until its Vercel variables are set.
 - **Projects:** four are on the site. O'Hagan Electrical was removed (#27). All four show the "Preview coming soon" placeholder until Kyle adds media.
-- **Open PRs on 2026-12-30:** #33 (`SECURITY.md`) and #34 (minimatch, which addresses two Dependabot alerts).
+- **Open Dependabot PRs on 2026-12-31:** #34 (minimatch), #36 (js-yaml) and #37 (ws).
 
 ## Next steps, in order
 
-1. **Admin secrets (Kyle).** Create the GitHub App, add groups A and B in Vercel, and redeploy. Groups C, D and E (Claude teasers, LinkedIn, X) are optional. Steps: `docs/setup/media-and-secrets.md`.
-2. **Second design review.** Kyle starts it, then I fix what it finds. The last critique (2026-12-03) scored Home 24/32; recheck its findings against the current site.
-3. **First test post,** together, once the secrets are in and the review fixes are merged.
-4. **Real media: the final drop-in (Kyle, 2026-12-30).** Kyle sends two images per project, plus an optional clip; raw recordings are fine. Then I:
+1. **Admin check (Kyle).** Kyle believes the secrets were set up in an earlier session (2026-12-31). To confirm, he signs in at `kwhynott.dev/admin`, which lists any variables still missing. Steps, if needed: `docs/setup/media-and-secrets.md`.
+2. **Real media: Kyle's final step.** He sends two images per project, plus an optional clip; raw recordings are fine. Then I:
    - convert and check every file against the spec;
-   - run all tests and Lighthouse, and check phone, tablet and desktop widths;
+   - run all tests and Lighthouse, and check phone, tablet and desktop widths. Watch image weight: the sample media page scored 0.96 for performance in CI, and the minimum is 0.95;
    - open a PR with alt text and clip descriptions for his approval.
+3. **Second design review and final adjustments: my last step.** I start it once the media PR merges, with the real images in place. The last critique (2026-12-03) scored Home 24/32; recheck its findings against the current site.
 
-   V3 is done when that PR merges.
+   V3 is done when the PR with those adjustments merges.
 
-5. **Test Kyle's personal skills** on fresh agents, with and without each one, after the media PR merges. They are `working-with-kyle`, `writing-copy-for-kyle` and `closing-work-for-kyle`, in `~/.claude/skills/`, not in this repo.
+4. **First test post,** together, any time after step 1 is confirmed.
+5. **Test Kyle's personal skills** on fresh agents, with and without each one, after V3 is done. They are `working-with-kyle`, `writing-copy-for-kyle` and `closing-work-for-kyle`, in `~/.claude/skills/`, not in this repo.
 6. **Launch Services (V3.1):** set `SERVICES_ENABLED=true`, redeploy, then run PR #13's live checklist (Safari booking, both calendars in one visit, a test message arriving as "Services:").
 7. **LLM Twin (V3.2):** Kyle builds it himself. Site integration waits until he says it's ready.
 

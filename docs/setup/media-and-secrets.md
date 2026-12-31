@@ -1,6 +1,6 @@
 # Media and Secrets: What Kyle Needs to Provide
 
-Prepared 2026-12-04. Updated 2026-12-05: groups A and B now use one GitHub App instead of an OAuth App and a personal token. Updated 2026-12-30: the publishing PR (#31) has merged, so group B can be set up now, and the media comes last. The order of work is at the end.
+Prepared 2026-12-04. Updated 2026-12-05: groups A and B now use one GitHub App instead of an OAuth App and a personal token. Updated 2026-12-30: the publishing PR (#31) has merged, so group B can be set up now. Updated 2026-12-31: the design review now comes after the media. The order of work is at the end.
 
 ---
 
@@ -172,9 +172,10 @@ New variables only take effect in a new deployment. Go to Vercel → `portfolio`
 
 ## 3. Order of Work
 
-| Step | What happens                                                   |
-| ---- | -------------------------------------------------------------- |
-| 1    | You add the secrets (section 2) and redeploy.                  |
-| 2    | You start the second design review, and I fix what it finds.   |
-| 3    | We publish the first test post together.                       |
-| 4    | You send the media (section 1). It's the final drop-in for V3. |
+| Step | What happens                                                                                 |
+| ---- | -------------------------------------------------------------------------------------------- |
+| 1    | You confirm the secrets (section 2) by signing in at `kwhynott.dev/admin`.                   |
+| 2    | You send the media (section 1). This is your final step.                                     |
+| 3    | I run the second design review with the real media in place, and make the final adjustments. |
+
+We can publish the first test post together any time after step 1.
